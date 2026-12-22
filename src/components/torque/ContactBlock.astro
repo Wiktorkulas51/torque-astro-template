@@ -1,0 +1,111 @@
+---
+// Kontakt na grafitcie: godziny jak tabliczka przy bramie, schematyczna mapa dojazdu i formularz na „papierze”,
+// tym samym co karta zlecenia, żeby rezerwacja wyglądała jak dalszy ciąg zlecenia.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import ContactForm from '@components/ui/molecules/ContactForm.astro';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+interface Props {
+  id?: string;
+  showTitle?: boolean;
+}
+
+const { id = 'contact', showTitle = true } = Astro.props;
+const { home, company } = getContent(getLocale(Astro));
+const contact = home.contact;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+// Pozycje z karty zlecenia trafiają do opisu w formularzu, żeby klient nie przepisywał wyboru.
+const orderNames = Object.fromEntries(home.repairOrder.items.map((item) => [item.id, item.name]));
+---
+
+<section class="tq-band tq-band--dark tq-contact" id={id}>
+  <div class="tq-wrap">
+    {showTitle && (
+      <header class="tq-head">
+        <h2 class="tq-h2">{keepShortWords(contact.title)}</h2>
+        <div class="tq-head__aside">
+          <p class="tq-lead">{keepShortWords(contact.intro)}</p>
+        </div>
+      </header>
+    )}
+
+    <div class="tq-contact__grid">
+      <div class="tq-contact__info">
+        <div class="tq-contact__block">
+          <h2 class="tq-contact__label">{contact.hoursTitle}</h2>
+          <dl class="tq-hours">
+            {contact.hours.map((row) => (
+              <div class="tq-hours__row">
+                <dt>{row.days}</dt>
+                <dd class="tq-num">{row.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="tq-contact__facts">
+          <a class="tq-contact__fact" href={phoneHref}>
+            <TorqueIcon name="phone" size={22} />
+            <span>
+              <span class="tq-contact__label">{contact.phoneLabel}</span>
+              <strong class="tq-num">{company.phone}</strong>
+            </span>
+          </a>
+          <p class="tq-contact__fact">
+            <TorqueIcon name="pin" size={22} />
+            <span>
+              <span class="tq-contact__label">{contact.addressTitle}</span>
+              <strong>{company.address}</strong>
+              <span>{company.zipCode} {company.city}</span>
+            </span>
+          </p>
+        </div>
+
+        <figure class="tq-map" aria-label={contact.mapLabel}>
+          <svg viewBox="0 0 640 400" role="img" aria-label={contact.mapLabel} preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="400" class="tq-map__ground" />
+            <g class="tq-map__blocks">
+              <path d="M40 30h150v110H40zM230 30h140v60H230zM410 20h190v120H410zM40 180h110v90H40zM190 180h170v130H190zM410 180h80v80H410zM530 180h80v190H530zM40 310h110v70H40zM410 300h80v80H410z" />
+            </g>
+            <g class="tq-map__streets">
+              <path d="M0 160h640M0 290h640M210 0v400M390 0v400M170 160 0 400M500 0l-40 400" />
+            </g>
+            <path class="tq-map__main" d="M0 160h640" />
+            <g class="tq-map__pin" transform="translate(390 160)">
+              <circle r="26" class="tq-map__halo" />
+              <circle r="9" />
+            </g>
+          </svg>
+          <figcaption class="tq-map__label">
+            <TorqueIcon name="pin" size={16} />
+            {company.name}
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="tq-contact__form" data-tq-order-names={JSON.stringify(orderNames)} data-tq-order-prefix={home.repairOrder.cardTitle}>
+        <ContactForm />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function prefillFromOrder() {
+    const holder = document.querySelector<HTMLElement>('[data-tq-order-names]');
+    const ids = new URLSearchParams(location.search).get('services');
+    if (!holder || !ids) return;
+    const textarea = holder.querySelector<HTMLTextAreaElement>('textarea');
+    if (!textarea || textarea.value) return;
+    const names = JSON.parse(holder.dataset.tqOrderNames ?? '{}') as Record<string, string>;
+    const lines = ids.split(',').map((id) => names[id]).filter(Boolean);
+    if (lines.length === 0) return;
+    const list = lines.map((line) => `- ${line}`).join('\n');
+    textarea.value = `${holder.dataset.tqOrderPrefix}:\n${list}\n\n`;
+  }
+
+  prefillFromOrder();
+  document.addEventListener('astro:after-swap', prefillFromOrder);
+</script>

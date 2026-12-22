@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Kontakt i godziny otwarcia",
+    "description": "Zarezerwuj termin naprawy, zapytaj o cenę albo zadzwoń. Torque Serwis w Łodzi, od poniedziałku do soboty."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "src": "/images/demo/bay-diagnostics.webp",
+    "alt": "Zespół Torque Serwis obok auta w warsztacie"
+  },
+  "contactCard": {
+    "title": "Zadzwoń lub napisz",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Napisz, co robi auto.",
+  "lead": "Opisz objawy albo wybierz usługę. Odpowiadamy w ciągu jednego dnia roboczego, podając termin i wycenę orientacyjną.",
+  "sections": [
+    {
+      "heading": "Zanim przyjedziesz",
+      "body": "Podaj markę, model, rok produkcji i to, kiedy problem się zaczął. Zdjęcie albo krótkie nagranie hałasu bardzo nam pomaga."
+    },
+    {
+      "heading": "Co dalej",
+      "body": "Potwierdzamy termin telefonicznie. Diagnoza trwa około dnia, a przed czymkolwiek ponad nią dostajesz wycenę na piśmie."
+    }
+  ]
+}

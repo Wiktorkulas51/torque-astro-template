@@ -1,0 +1,68 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/torque/PageHeader.astro';
+import SpecRows from '@components/torque/SpecRows.astro';
+import ServiceIncludes from '@components/torque/ServiceIncludes.astro';
+import FaqList from '@components/torque/FaqList.astro';
+import RulesBand from '@components/torque/RulesBand.astro';
+import ContactBlock from '@components/torque/ContactBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+// Każda usługa ma własną stronę w treści, a wszystkie korzystają z jednego układu.
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { breadcrumbs, servicesPage, home } = content;
+const page = content[serviceViews[Astro.props.service]];
+const service = page.service;
+// Fakty w nagłówku: czas całej wizyty (albo pierwszej pozycji) i najniższa cena od z tabeli zakresu, czyli to, od czego zaczyna się wizyta.
+const first = service?.items[0];
+const facts = first
+  ? [
+      { label: t('torque.time'), value: service?.time ?? first.time },
+      { label: t('torque.priceFrom'), value: first.priceFrom },
+    ]
+  : [];
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHeader
+    title={page.title}
+    pageLabel={page.label}
+    lead={page.lead}
+    action={page.cta}
+    breadcrumbs={[
+      { label: breadcrumbs.homeLabel, href: routePath('home', locale) },
+      { label: servicesPage.label, href: routePath('services', locale) },
+      { label: page.label },
+    ]}
+    image={page.heroImage?.src ? { src: page.heroImage.src, alt: page.heroImage.alt } : undefined}
+    facts={facts}
+  />
+  <SpecRows sections={page.sections} />
+  {service && (
+    <ServiceIncludes
+      title={service.includesTitle}
+      columns={service.columns}
+      items={service.items}
+      gallery={service.gallery}
+      note={home.services.note}
+    />
+  )}
+  {service?.faq && service.faq.length > 0 && <FaqList title={service.faqTitle} items={service.faq} />}
+  <RulesBand />
+  <ContactBlock />
+</Layout>

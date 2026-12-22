@@ -1,0 +1,8 @@
+{
+  "title": "Tell us what the car does.",
+  "description": "Describe the symptoms or pick a service. We confirm a time and give you a price range before you come.",
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  }
+}

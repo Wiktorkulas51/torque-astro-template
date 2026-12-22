@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Ostatnie naprawy",
+    "description": "Cztery naprawy z naszego warsztatu: problem, koszt i czas."
+  },
+  "label": "Realizacje",
+  "heroImage": {
+    "src": "/images/demo/bay-parts.webp",
+    "alt": "Gotowa naprawa w warsztacie Torque Serwis"
+  },
+  "tagline": "Realizacje",
+  "title": "Cztery naprawy, z ceną, którą podaliśmy.",
+  "lead": "Ostatnie prace z naszego warsztatu, z kosztem i czasem ustalonymi przed rozpoczęciem.",
+  "sections": [
+    {
+      "heading": "VW Golf VII, hamulce",
+      "body": "Problem: pisk przy hamowaniu z niskiej prędkości. Diagnoza: klocki zużyte do wskaźnika i porysowana przednia tarcza. Koszt: 320 zł za przednią oś. Czas: 2 godziny, tego samego dnia.",
+      "image": { "src": "/images/demo/service-brakes.webp", "alt": "Klocki hamulcowe i porysowana tarcza na stole warsztatowym" }
+    },
+    {
+      "heading": "Skoda Octavia III, rozrząd",
+      "body": "Problem: pasek był do wymiany według przebiegu, jeszcze nie pękł. Praca: pasek, rolki i pompa wody. Koszt: 1 650 zł, robocizna i części wycenione na piśmie. Czas: jeden dzień roboczy.",
+      "image": { "src": "/images/demo/service-timing.webp", "alt": "Pasek rozrządu, rolki i pompa wody rozłożone na stole warsztatowym" }
+    },
+    {
+      "heading": "Opel Corsa D, klimatyzacja",
+      "body": "Problem: słabe chłodzenie latem. Diagnoza: nieszczelność przy złączu skraplacza. Koszt: 290 zł za serwis i kontrolę szczelności, osobno wyceniona naprawiona część. Czas: 1 godzina.",
+      "image": { "src": "/images/demo/service-aircon.webp", "alt": "Manometry klimatyzacji podłączone do portów serwisowych auta" }
+    },
+    {
+      "heading": "Toyota Yaris, kontrolka",
+      "body": "Problem: zapaliła się kontrolka, potem zgasła. Diagnoza: usterka czujnika zapisana w pamięci, potwierdzona jazdą próbną. Koszt: 120 zł za diagnozę, tego dnia naprawa nie była potrzebna. Czas: 1 godzina.",
+      "image": { "src": "/images/demo/service-diagnostics.webp", "alt": "Tablet diagnostyczny podłączony do gniazda OBD auta" }
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  }
+}

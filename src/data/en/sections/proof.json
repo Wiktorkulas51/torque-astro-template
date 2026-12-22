@@ -1,0 +1,22 @@
+{
+  "title": "A local team that explains the work.",
+  "description": "Mechanics and a diagnostician from Łódź, open six days a week. We have been fixing cars in this city since 2009.",
+  "image": {
+    "alt": "Two mechanics of Torque Garage standing beside a car",
+    "placeholder": "Photo slot, 4:5. Team next to a car in the workshop."
+  },
+  "stats": [
+    {
+      "value": "2009",
+      "label": "year we opened in Łódź"
+    },
+    {
+      "value": "12 months",
+      "label": "warranty on our labour"
+    },
+    {
+      "value": "1 day",
+      "label": "typical time for a diagnosis"
+    }
+  ]
+}

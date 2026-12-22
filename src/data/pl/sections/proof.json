@@ -1,0 +1,22 @@
+{
+  "title": "Lokalny zespół, który tłumaczy pracę.",
+  "description": "Mechanicy i diagnosta z Łodzi, otwarci sześć dni w tygodniu. Naprawiamy auta w tym mieście od 2009 roku.",
+  "image": {
+    "alt": "Dwóch mechaników Torque Serwis stoi przy aucie",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Zespół przy samochodzie w warsztacie."
+  },
+  "stats": [
+    {
+      "value": "2009",
+      "label": "rok otwarcia w Łodzi"
+    },
+    {
+      "value": "12 miesięcy",
+      "label": "gwarancji na robociznę"
+    },
+    {
+      "value": "1 dzień",
+      "label": "typowy czas diagnozy"
+    }
+  ]
+}

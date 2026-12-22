@@ -1,0 +1,63 @@
+---
+// Hero warsztatu: pionowy obrysowy wordmark przy lewej krawędzi, wielkie hasło i zdjęcie mechanika
+// w ramce z przesuniętym czerwonym obrysem. Chipy stoją na zdjęciu, z dala od twarzy i auta.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { home } = getContent(locale);
+const hero = home.hero;
+const avatars = home.reviews.items.slice(0, 3).map((item) => item.avatar);
+---
+
+<section class="tq-hero" data-tq-hero>
+  <div class="tq-wrap tq-hero__grid">
+    <span class="tq-hero__wordmark" aria-hidden="true">{hero.wordmark}</span>
+
+    <div class="tq-hero__text">
+      <h1 class="tq-h1 tq-hero__title">{keepShortWords(hero.title)}</h1>
+      <p class="tq-lead tq-hero__lead">{keepShortWords(hero.lead)}</p>
+      <div class="tq-hero__actions">
+        <a class="tq-btn" href={hero.primaryCta.href}>
+          {hero.primaryCta.label}
+          <span class="tq-btn__icon"><TorqueIcon name="arrow-right" size={18} /></span>
+        </a>
+        <a class="tq-btn tq-btn--ghost" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+      <div class="tq-hero__rating">
+        <div class="tq-avatars" aria-hidden="true">
+          {avatars.map((src) => <img class="tq-avatar" src={src} alt="" width="40" height="40" loading="lazy" decoding="async" />)}
+        </div>
+        <div>
+          <p class="tq-hero__score">
+            <span class="tq-num">{hero.rating.score}</span>
+            <span class="tq-stars">
+              {[0, 1, 2, 3, 4].map(() => <TorqueIcon name="star" size={16} />)}
+            </span>
+          </p>
+          <p class="tq-hero__count">{hero.rating.count}</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="tq-hero__media tq-frame">
+      <img
+        src={hero.image.src}
+        alt={hero.image.alt}
+        width="1200"
+        height="1500"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <span class="tq-hero__order tq-num">{hero.orderNo}</span>
+      <ul class="tq-hero__chips">
+        {hero.chips.map((chip) => (
+          <li class="tq-chip"><TorqueIcon name="check" size={16} />{chip}</li>
+        ))}
+      </ul>
+      <span class="tq-hero__scale" aria-hidden="true"></span>
+    </figure>
+  </div>
+</section>

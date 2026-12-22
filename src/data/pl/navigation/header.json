@@ -1,0 +1,29 @@
+{
+  "items": [
+    { "label": "O warsztacie", "href": "/about/" },
+    {
+      "label": "Usługi i ceny",
+      "href": "/services/",
+      "children": [
+        { "label": "Diagnostyka komputerowa", "href": "/services/diagnostics/" },
+        { "label": "Hamulce i mechanika", "href": "/services/brakes-and-mechanics/" },
+        { "label": "Serwis i klimatyzacja", "href": "/services/servicing-and-air-con/" }
+      ]
+    },
+    { "label": "Realizacje", "href": "/repairs/" },
+    { "label": "Kontakt", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/",
+    "hoverLabel": "Umów teraz"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Menu główne",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}

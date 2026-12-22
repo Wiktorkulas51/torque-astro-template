@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "About Torque Garage, a car workshop in Łódź since 2009",
+    "description": "Torque Garage has repaired cars in Łódź since 2009. Meet the team, see how we quote each job and what our 12 months labour warranty covers after every repair."
+  },
+  "label": "About",
+  "heroImage": {
+    "src": "/images/demo/team.webp",
+    "alt": "Mechanics of Torque Garage at work in the workshop",
+    "note": "In Łódź since 2009"
+  },
+  "tagline": "About the workshop",
+  "title": "We have been fixing cars in Łódź since 2009.",
+  "lead": "Mechanics who explain the fault before they touch the car, and a price you hear before the work starts.",
+  "sections": [
+    {
+      "heading": "Who works here",
+      "body": "Four mechanics and one diagnostician. Most of us have worked on the same cars for years, so we know what to check first when a car comes back."
+    },
+    {
+      "heading": "Our history",
+      "body": "We opened in 2009 with two lifts and one diagnostic computer. Today we have four bays, and the same team still does the diagnosis before any repair."
+    },
+    {
+      "heading": "How we work",
+      "body": "Every car starts with a diagnosis. We call before any extra work, show you the old parts and give a 12 month warranty on our labour."
+    }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  }
+}

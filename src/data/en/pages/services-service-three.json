@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Oil change, air conditioning and tyre service in Łódź",
+    "description": "Oil and filter change from 249 PLN, air conditioning service from 290 PLN, seasonal tyres and battery. Torque Garage in Łódź, one visit for routine work."
+  },
+  "label": "Servicing and air con",
+  "heroImage": {
+    "src": "/images/demo/service-aircon.webp",
+    "alt": "Air conditioning gauges connected to a car",
+    "note": "Oil change from 249 PLN"
+  },
+  "tagline": "Services, servicing and air conditioning",
+  "title": "Routine work, done in one visit.",
+  "lead": "Oil, filters, air conditioning, tyres and battery. The planned work that keeps the car out of the breakdown queue.",
+  "sections": [
+    {
+      "heading": "Oil and filters",
+      "body": "We change the oil and filters to the manufacturer interval and check the fluids. You can have the old filter back if you want to see it."
+    },
+    {
+      "heading": "Air conditioning",
+      "body": "We recover and refill the refrigerant, check for leaks and replace the cabin filter. A low charge is usually a leak, so we find it first."
+    },
+    {
+      "heading": "Tyres and battery",
+      "body": "Seasonal tyre change with balancing and a pressure check. Battery test and replacement, with the terminals cleaned."
+    }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "What the visit covers",
+    "columns": { "item": "Scope", "time": "Time", "price": "From" },
+    "items": [
+      { "name": "Oil and filter change", "time": "45 min", "priceFrom": "249 PLN" },
+      { "name": "Air conditioning service and leak check", "time": "1 h", "priceFrom": "290 PLN" },
+      { "name": "Cabin filter replacement", "time": "20 min", "priceFrom": "90 PLN" },
+      { "name": "Seasonal tyre change with balancing", "time": "1 h", "priceFrom": "120 PLN" },
+      { "name": "Battery test and replacement", "time": "20 min", "priceFrom": "50 PLN" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/service-oil.webp", "alt": "Engine oil and an oil filter laid out in front of a car" },
+      { "src": "/images/demo/bay-tyres.webp", "alt": "Tyre and wheel area with winter tyres on shelves" }
+    ],
+    "faqTitle": "Questions about servicing",
+    "faq": [
+      {
+        "question": "How often should I change the oil?",
+        "answer": "It depends on the engine and the oil type. We follow the interval in your service book and write the next date on the invoice."
+      },
+      {
+        "question": "Does the air conditioning need servicing every year?",
+        "answer": "Not always, but a yearly check is cheap. Topping up a leaking system without finding the leak only wastes money."
+      },
+      {
+        "question": "Can you store my tyres for the season?",
+        "answer": "Tyre storage is available on request. We confirm the price when you book."
+      }
+    ]
+  }
+}

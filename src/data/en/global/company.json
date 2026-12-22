@@ -1,0 +1,20 @@
+{
+  "fullName": "Torque Serwis sp. z o.o.",
+  "name": "Torque Garage",
+  "branding": {
+    "icon": "leaf",
+    "font": "Oswald",
+    "tagline": "Mechanics and diagnostics in Łódź",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Car mechanics and computer diagnostics in Łódź, Poland.",
+  "email": "kontakt@torque-serwis.pl",
+  "phone": "+48 42 633 18 40",
+  "address": "Zachodnia 81",
+  "zipCode": "90-402",
+  "city": "Łódź, Poland",
+  "hours": "Monday to Friday, 8:00 AM to 6:00 PM. Saturday, 9:00 AM to 2:00 PM.",
+  "socials": {}
+}

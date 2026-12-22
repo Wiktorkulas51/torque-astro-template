@@ -1,0 +1,72 @@
+---
+// Marki aut jako tekst i opinie kierowców w jednym jasnym pasie: najpierw „czy naprawiacie moje auto”,
+// potem „co mówią inni”. Marki bez logotypów, opinie z autem przy imieniu.
+// Why: outside the hero the home page is all technical print, so one photo of the crew with a customer
+// stands beside the reviews and puts people next to their words.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+interface Props {
+  /** Pas marek ma sens na stronie głównej; na podstronach zostają same opinie. */
+  showBrands?: boolean;
+}
+
+const { showBrands = true } = Astro.props;
+const { home } = getContent(getLocale(Astro));
+const { brands, reviews } = home;
+---
+
+<section class="tq-band tq-band--light tq-reviews">
+  <div class="tq-wrap">
+    {showBrands && (
+    <div class="tq-brands">
+      <div class="tq-brands__text">
+        <h2 class="tq-h3 tq-brands__title">{keepShortWords(brands.title)}</h2>
+        <p class="tq-muted">{brands.intro}</p>
+      </div>
+      <ul class="tq-brands__list">
+        {brands.items.map((brand) => <li>{brand}</li>)}
+      </ul>
+    </div>
+    )}
+
+    <header class="tq-head tq-reviews__head">
+      <h2 class="tq-h2">{keepShortWords(reviews.title)}</h2>
+      <div class="tq-head__aside tq-reviews__score">
+        <span class="tq-reviews__big tq-num">{reviews.score}</span>
+        <div>
+          <span class="tq-stars">{[0, 1, 2, 3, 4].map(() => <TorqueIcon name="star" size={18} />)}</span>
+          <p class="tq-muted">{reviews.count}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class:list={['tq-reviews__body', showBrands && 'tq-reviews__body--photo']}>
+    {showBrands && (
+      <figure class="tq-frame tq-reviews__photo">
+        <img src={reviews.photo.src} alt={reviews.photo.alt} width="1536" height="1024" loading="lazy" decoding="async" />
+      </figure>
+    )}
+    <ul class="tq-reviews__list">
+      {reviews.items.map((review) => (
+        <li class="tq-review">
+          <span class="tq-stars" aria-label={`${review.rating}/5`}>
+            {[1, 2, 3, 4, 5].map((n) => <TorqueIcon name="star" size={16} class={n > review.rating ? 'is-off' : undefined} />)}
+          </span>
+          <blockquote class="tq-review__text"><p>{keepShortWords(review.text)}</p></blockquote>
+          <p class="tq-review__who">
+            <img class="tq-avatar tq-review__avatar" src={review.avatar} alt="" width="36" height="36" loading="lazy" decoding="async" />
+            <span class="tq-review__person">
+              <strong>{review.name}</strong>
+              <span>{review.car}</span>
+            </span>
+            <span class="tq-review__date">{review.date}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    </div>
+  </div>
+</section>

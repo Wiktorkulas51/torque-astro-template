@@ -1,0 +1,681 @@
+/* Torque: sekcje strony głównej. */
+
+/* ---------- Hero ---------- */
+
+.tq-hero {
+  position: relative;
+  background: var(--tq-ink);
+  color: var(--tq-on-dark);
+  padding-block: clamp(2.5rem, 1.5rem + 2.5vw, 4rem) clamp(3.5rem, 2rem + 4vw, 5.5rem);
+  overflow: hidden;
+}
+
+/* Delikatna siatka warsztatowej posadzki, tylko po stronie tekstu. */
+.tq-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--tq-line-dark) 1px, transparent 1px) 0 0 / 100% 5rem,
+    linear-gradient(90deg, var(--tq-line-dark) 1px, transparent 1px) 0 0 / 5rem 100%;
+  mask-image: linear-gradient(100deg, rgb(0 0 0 / 0.55), transparent 60%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.tq-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 2.75rem;
+}
+
+/* Na telefonie wordmark jest ukryty: dublował logo z paska i spychał zdjęcie niżej. Pionowy wraca od desktopu. */
+.tq-hero__wordmark {
+  display: none;
+  order: 2;
+  margin: 0 calc(var(--tq-gutter) * -0.25) calc(-0.42em) -0.04em;
+  font-size: clamp(5.5rem, 27vw, 13rem);
+  position: relative;
+  z-index: 0;
+  font-family: var(--tq-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: 0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--tq-line-dark-strong);
+  user-select: none;
+}
+
+.tq-hero__text {
+  order: 1;
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  justify-items: start;
+}
+
+.tq-hero__title {
+  max-width: 13.5ch;
+}
+
+.tq-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tq-hero__rating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--tq-line-dark);
+  width: 100%;
+  max-width: 26rem;
+}
+
+.tq-hero__score {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  font-family: var(--tq-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tq-hero__count {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-hero__media {
+  order: 3;
+  z-index: 1;
+  position: relative;
+  margin: var(--tq-frame-shift) var(--tq-frame-shift) 0 0;
+  aspect-ratio: 4 / 5;
+  max-height: min(calc(100svh - 10rem), 46rem);
+  justify-self: end;
+  width: 100%;
+}
+
+.tq-hero__order {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--tq-radius-sm);
+  background: var(--tq-ink);
+  color: var(--tq-on-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.tq-hero__chips {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tablet: zdjęcie na pełną szerokość w kadrze 4:3, żeby nie zajmowało dwóch ekranów. */
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .tq-hero__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .tq-hero__media img {
+    object-position: 50% 30%;
+  }
+}
+
+/* Kreski pomiaru wzdłuż prawej krawędzi obrysu, jak skala na karcie zlecenia. */
+.tq-hero__scale {
+  position: absolute;
+  top: calc(var(--tq-frame-shift) * -1 + 1.5rem);
+  bottom: calc(var(--tq-frame-shift) + 1.5rem);
+  right: calc(var(--tq-frame-shift) * -1 - 0.875rem);
+  width: 0.625rem;
+  background:
+    repeating-linear-gradient(180deg, var(--tq-on-dark-muted) 0 1px, transparent 1px 40px) right top / 0.625rem 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--tq-on-dark-muted) 0 1px, transparent 1px 8px) right top / 0.3125rem 100% no-repeat;
+  opacity: 0.6;
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .tq-hero {
+    min-height: min(calc(100svh - 7rem), 54rem);
+    display: grid;
+    align-items: center;
+  }
+
+  .tq-hero__grid {
+    grid-template-columns: auto minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 1rem + 2.5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .tq-hero__wordmark,
+  .tq-hero__text,
+  .tq-hero__media {
+    order: initial;
+  }
+
+  .tq-hero__wordmark {
+    display: block;
+    margin: 0 0 0 -0.5rem;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: clamp(7rem, 4rem + 6vw, 11.5rem);
+    align-self: stretch;
+    text-align: center;
+    margin-left: -0.5rem;
+  }
+
+  .tq-hero__scale {
+    display: block;
+  }
+}
+
+
+/* ---------- Cennik ---------- */
+
+.tq-prices__table {
+  border-top: 2px solid var(--tq-ink);
+}
+
+.tq-prices__row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'no name price'
+    'no time go';
+  gap: 0.375rem 1rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--tq-line-light);
+  color: var(--tq-ink);
+  text-decoration: none;
+  position: relative;
+  transition: padding 0.5s var(--tq-ease), background-color 0.4s var(--tq-ease);
+}
+
+.tq-prices__row--head {
+  display: none;
+}
+
+.tq-prices__no {
+  grid-area: no;
+  align-self: start;
+  padding-top: 0.25rem;
+  font-weight: 600;
+  color: var(--tq-on-light-muted);
+  transition: color 0.3s var(--tq-ease);
+}
+
+.tq-prices__name {
+  grid-area: name;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.tq-prices__desc {
+  color: var(--tq-on-light-muted);
+  font-size: 0.9375rem;
+  max-width: 34rem;
+}
+
+.tq-prices__time {
+  grid-area: time;
+}
+
+.tq-prices__price {
+  grid-area: price;
+  align-self: start;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tq-prices__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--tq-on-light-muted);
+  font-size: 0.9375rem;
+}
+
+.tq-prices__price {
+  justify-self: end;
+  font-family: var(--tq-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+
+.tq-prices__go {
+  grid-area: go;
+  justify-self: end;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+@media (min-width: 64rem) {
+  .tq-prices__go {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.tq-prices__row:hover .tq-prices__no {
+  color: var(--tq-red);
+}
+
+.tq-prices__row:hover .tq-prices__go {
+  background: var(--tq-red);
+  border-color: var(--tq-red);
+  color: #fff;
+}
+
+.tq-prices__note {
+  margin: 1.5rem 0 0;
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  color: var(--tq-on-light-muted);
+}
+
+@media (min-width: 64rem) {
+  .tq-prices__row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) 9rem 11rem 2.75rem;
+    grid-template-areas: 'no name time price go';
+    gap: 2rem;
+    padding: 1.625rem 0;
+  }
+
+  .tq-prices__row--head {
+    display: grid;
+    padding: 0.875rem 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--tq-on-light-muted);
+  }
+
+  .tq-prices__row--head span:nth-child(1) { grid-area: no; }
+  .tq-prices__row--head span:nth-child(2) { grid-area: name; }
+  .tq-prices__row--head span:nth-child(3) { grid-area: time; }
+  .tq-prices__row--head span:nth-child(4) { grid-area: price; justify-self: end; }
+  .tq-prices__row--head span:nth-child(5) { grid-area: go; }
+
+  .tq-prices__time { grid-area: time; }
+  .tq-prices__price { grid-area: price; align-self: center; }
+
+  .tq-prices__row:not(.tq-prices__row--head):hover {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    background: var(--tq-paper-bright);
+  }
+}
+
+/* ---------- Zlecenie naprawy ---------- */
+
+.tq-order__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+.tq-order__list {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 2px solid var(--tq-on-dark);
+  min-width: 0;
+}
+
+.tq-order__legend {
+  float: left;
+  width: 100%;
+  padding: 0.875rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tq-on-dark-muted);
+  border-bottom: 1px solid var(--tq-line-dark);
+}
+
+.tq-order__item {
+  clear: both;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 2rem minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--tq-line-dark);
+  cursor: pointer;
+  transition: background-color 0.35s var(--tq-ease);
+}
+
+.tq-order__item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tq-order__box {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--tq-radius-sm);
+  border: 1.5px solid var(--tq-line-dark-strong);
+  color: var(--tq-on-dark-muted);
+  transition: background-color 0.3s var(--tq-ease), border-color 0.3s var(--tq-ease), color 0.3s var(--tq-ease);
+}
+
+.tq-order__check {
+  display: none;
+}
+
+.tq-order__item input:checked ~ .tq-order__box {
+  background: var(--tq-red);
+  border-color: var(--tq-red);
+  color: #fff;
+}
+
+.tq-order__item input:checked ~ .tq-order__box .tq-order__plus {
+  display: none;
+}
+
+.tq-order__item input:checked ~ .tq-order__box .tq-order__check {
+  display: block;
+}
+
+.tq-order__item input:focus-visible ~ .tq-order__box {
+  outline: 2px solid var(--tq-red);
+  outline-offset: 3px;
+}
+
+.tq-order__item:hover .tq-order__box {
+  border-color: var(--tq-on-dark);
+  color: var(--tq-on-dark);
+}
+
+.tq-order__item:hover input:checked ~ .tq-order__box {
+  border-color: var(--tq-red);
+  color: #fff;
+}
+
+.tq-order__no {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-order__name {
+  display: grid;
+  gap: 0.125rem;
+  font-weight: 600;
+}
+
+.tq-order__time {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-order__price {
+  font-family: var(--tq-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--tq-on-dark-muted);
+  transition: color 0.3s var(--tq-ease);
+}
+
+.tq-order__item input:checked ~ .tq-order__price {
+  color: var(--tq-on-dark);
+}
+
+/* Pasek sumy na telefonie: przyklejony do dołu ekranu, dopóki lista jest w widoku. Znika od 1024 px,
+   gdzie karta stoi obok listy. */
+.tq-order__bar {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--tq-radius);
+  background: var(--tq-paper-bright);
+  color: var(--tq-ink);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.7);
+}
+
+.tq-order__bar strong {
+  margin-left: auto;
+  font-family: var(--tq-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--tq-red);
+}
+
+@media (min-width: 64rem) {
+  .tq-order__bar {
+    display: none;
+  }
+}
+
+/* Karta zlecenia: papier z perforacją u góry i u dołu, jak wydruk z przyjęcia auta. */
+.tq-ticket {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding: 2.25rem clamp(1.25rem, 1rem + 1.2vw, 2rem) 2rem;
+  background: var(--tq-paper-bright);
+  color: var(--tq-ink);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent 0.375rem, #000 0.4rem) top / 1.25rem 0.75rem repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 0.375rem, #000 0.4rem) bottom / 1.25rem 0.75rem repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - 1.5rem) no-repeat;
+  mask:
+    radial-gradient(circle at 50% 0, transparent 0.375rem, #000 0.4rem) top / 1.25rem 0.75rem repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 0.375rem, #000 0.4rem) bottom / 1.25rem 0.75rem repeat-x,
+    linear-gradient(#000, #000) center / 100% calc(100% - 1.5rem) no-repeat;
+}
+
+.tq-order__aside {
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.45));
+}
+
+.tq-ticket__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px dashed var(--tq-line-light-strong);
+}
+
+.tq-ticket__logo {
+  color: var(--tq-ink);
+}
+
+.tq-ticket__logo .tq-wordmark__text {
+  font-size: 1.375rem;
+}
+
+.tq-ticket__logo .tq-wordmark__sub {
+  color: var(--tq-on-light-muted);
+}
+
+.tq-ticket__meta {
+  text-align: right;
+  font-size: 0.8125rem;
+  color: var(--tq-on-light-muted);
+}
+
+.tq-ticket__meta p {
+  margin: 0;
+}
+
+.tq-ticket__title {
+  color: var(--tq-ink);
+  font-family: var(--tq-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tq-ticket__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tq-ticket__line {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, auto) minmax(1rem, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kropki prowadzące między nazwą a ceną, jak na paragonie. */
+.tq-ticket__line::after {
+  content: '';
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 0.3rem;
+  border-bottom: 1.5px dotted var(--tq-line-light-strong);
+  opacity: 0.45;
+}
+
+.tq-ticket__no {
+  font-size: 0.8125rem;
+  color: var(--tq-on-light-muted);
+}
+
+.tq-ticket__name {
+  font-weight: 500;
+}
+
+.tq-ticket__price {
+  grid-column: 4;
+  font-weight: 600;
+}
+
+.tq-ticket__empty {
+  margin: 0;
+  color: var(--tq-on-light-muted);
+}
+
+.tq-ticket__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--tq-ink);
+  font-weight: 600;
+}
+
+.tq-ticket__total strong {
+  font-family: var(--tq-display);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tq-red);
+}
+
+.tq-ticket__note {
+  margin: -0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tq-on-light-muted);
+}
+
+.tq-ticket .tq-btn[aria-disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.tq-ticket__foot {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1.5px dashed var(--tq-line-light-strong);
+  font-size: 0.75rem;
+  color: var(--tq-on-light-muted);
+  text-align: center;
+}
+
+/* Wąska karta (telefon albo kolumna na 1024 px): logo nad danymi zlecenia, bez kropek przy łamanych nazwach. */
+.tq-order__aside {
+  container-type: inline-size;
+}
+
+@container (max-width: 26rem) {
+  .tq-ticket__head {
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .tq-ticket__meta {
+    text-align: left;
+  }
+
+  .tq-ticket__line {
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  }
+
+  .tq-ticket__line::after {
+    display: none;
+  }
+
+  .tq-ticket__price {
+    grid-column: 3;
+  }
+}
+
+@media (min-width: 64rem) {
+  .tq-order__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 2rem + 3vw, 6rem);
+  }
+
+  .tq-order__aside {
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  .tq-order__item {
+    padding: 1.125rem 0.75rem 1.125rem 0;
+  }
+
+  .tq-order__item:hover {
+    background: rgb(242 242 239 / 0.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-prices__row,
+  .tq-order__item,
+  .tq-order__box {
+    transition: none;
+  }
+}

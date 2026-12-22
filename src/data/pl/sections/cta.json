@@ -1,0 +1,8 @@
+{
+  "title": "Napisz, co robi auto.",
+  "description": "Opisz objawy albo wybierz usługę. Potwierdzimy termin i podamy widełki cenowe, zanim przyjedziesz.",
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  }
+}

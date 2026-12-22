@@ -1,0 +1,21 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/torque/PageHeader.astro';
+import ContactBlock from '@components/torque/ContactBlock.astro';
+import SpecRows from '@components/torque/SpecRows.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { contactPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description}>
+  <PageHeader
+    title={contactPage.title}
+    pageLabel={contactPage.label}
+    lead={contactPage.lead}
+    image={contactPage.heroImage?.src ? { src: contactPage.heroImage.src, alt: contactPage.heroImage.alt } : undefined}
+  />
+  <ContactBlock id="booking" showTitle={false} />
+  <SpecRows sections={contactPage.sections} />
+</Layout>

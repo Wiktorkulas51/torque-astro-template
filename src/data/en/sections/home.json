@@ -1,0 +1,253 @@
+{
+  "statusBar": {
+    "open": "Open today until 18:00",
+    "nextSlotLabel": "Next free slot",
+    "nextSlot": "Thursday"
+  },
+  "hero": {
+    "wordmark": "TORQUE",
+    "title": "You know the price before we start.",
+    "lead": "Mechanics and computer diagnostics in Łódź. Diagnosis within a day, a written estimate and parts you can inspect.",
+    "primaryCta": { "label": "Build a repair order", "href": "/contact/" },
+    "secondaryCta": { "label": "See the price list", "href": "#price-list" },
+    "image": {
+      "src": "/images/demo/hero-mechanic.webp",
+      "alt": "Mechanic in a blue overall checking a car engine in a Łódź workshop"
+    },
+    "chips": ["Diagnosis in 1 day", "Price before repair"],
+    "rating": { "score": "4.9", "count": "128 Google reviews", "label": "average rating from drivers" },
+    "orderNo": "No. 0427"
+  },
+  "services": {
+    "title": "Services and prices, starting from",
+    "intro": "Pick the job your car needs. Each line shows the usual time and the price from, before any extra parts.",
+    "note": "Indicative prices gross, labour included. Parts are quoted before the repair.",
+    "columns": { "service": "Service", "time": "Time", "price": "From" },
+    "items": [
+      {
+        "id": "oil",
+        "name": "Oil and filter change",
+        "description": "Oil, filters and a fluid check.",
+        "duration": "45 min",
+        "priceFrom": "249 PLN",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "brakes",
+        "name": "Brake pads and discs",
+        "description": "Pads, discs and a brake fluid check.",
+        "duration": "1.5 h",
+        "priceFrom": "320 PLN per axle",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "timing",
+        "name": "Timing belt",
+        "description": "Belt, rollers and water pump in one job.",
+        "duration": "6 h",
+        "priceFrom": "1,400 PLN",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "aircon",
+        "name": "Air conditioning service",
+        "description": "Refrigerant, leak check and cabin filter.",
+        "duration": "1 h",
+        "priceFrom": "290 PLN",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "diagnostics",
+        "name": "Computer diagnostics",
+        "description": "Fault codes, live data and a written result.",
+        "duration": "1 h",
+        "priceFrom": "120 PLN",
+        "href": "/services/diagnostics/"
+      },
+      {
+        "id": "suspension",
+        "name": "Suspension",
+        "description": "Bushings, links and an alignment check.",
+        "duration": "2 h",
+        "priceFrom": "350 PLN",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "tyres",
+        "name": "Seasonal tyre change",
+        "description": "Mounting, balancing and a pressure check.",
+        "duration": "1 h",
+        "priceFrom": "120 PLN",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "battery",
+        "name": "Battery replacement",
+        "description": "Test, replacement and terminal cleaning.",
+        "duration": "20 min",
+        "priceFrom": "50 PLN",
+        "href": "/services/servicing-and-air-con/"
+      }
+    ]
+  },
+  "repairOrder": {
+    "title": "Build your repair order",
+    "intro": "Pick what the car needs. You get an estimated total before you call.",
+    "listTitle": "Choose the jobs",
+    "cardTitle": "Repair order",
+    "orderLabel": "Order no.",
+    "dateLabel": "Date",
+    "emptyText": "Tick at least one job to build the order.",
+    "totalLabel": "Estimated total",
+    "disclaimer": "Estimated total. Final price confirmed after diagnosis, in writing.",
+    "cta": { "label": "Reserve a slot", "href": "/contact/" },
+    "items": [
+      { "id": "oil", "name": "Oil and filter change", "price": 249, "duration": "45 min" },
+      { "id": "brakes", "name": "Brake pads and discs, per axle", "price": 320, "duration": "1.5 h" },
+      { "id": "timing", "name": "Timing belt", "price": 1400, "duration": "6 h" },
+      { "id": "aircon", "name": "Air conditioning service", "price": 290, "duration": "1 h" },
+      { "id": "diagnostics", "name": "Computer diagnostics", "price": 120, "duration": "1 h" },
+      { "id": "suspension", "name": "Suspension", "price": 350, "duration": "2 h" },
+      { "id": "tyres", "name": "Seasonal tyre change", "price": 120, "duration": "1 h" },
+      { "id": "battery", "name": "Battery replacement", "price": 50, "duration": "20 min" }
+    ]
+  },
+  "workshop": {
+    "title": "Come see the workshop",
+    "intro": "Four bays, clean floors and parts on shelves you can see. Come in and look before you decide.",
+    "bays": [
+      {
+        "image": "/images/demo/bay-lift.webp",
+        "alt": "Car on a lift in a clean workshop bay",
+        "name": "Lift and mechanics",
+        "caption": "A two-post lift with the underside of the car open to view during repair."
+      },
+      {
+        "image": "/images/demo/bay-diagnostics.webp",
+        "alt": "Diagnostic bay with a monitor and cables",
+        "name": "Diagnostics",
+        "caption": "A monitor with live data and a diagnostic tablet connected to the car."
+      },
+      {
+        "image": "/images/demo/bay-tyres.webp",
+        "alt": "Tyre and wheel area with winter tyres on shelves",
+        "name": "Tyres and alignment",
+        "caption": "Shelves of winter tyres and a wheel balancing machine."
+      },
+      {
+        "image": "/images/demo/bay-parts.webp",
+        "alt": "Shelves with parts in labelled boxes",
+        "name": "Parts shelf",
+        "caption": "Parts in labelled boxes that you can inspect before they are fitted."
+      }
+    ]
+  },
+  "rules": {
+    "title": "Four promises we keep",
+    "items": [
+      { "title": "Price before repair", "text": "We call before any extra work." },
+      { "title": "Parts you can see", "text": "Old parts are shown and returned on request." },
+      { "title": "Warranty 12 months", "text": "Every repair we do is covered for 12 months on the labour." },
+      { "title": "Fault photos by SMS", "text": "We send photos of what we found before we ask you to approve any work." }
+    ]
+  },
+  "brands": {
+    "title": "Brands we work on every week",
+    "intro": "Most cars on our lifts are from these makes. If yours is not on the list, ask anyway.",
+    "items": ["Skoda", "Volkswagen", "Toyota", "Opel", "Ford", "Renault", "Hyundai", "Kia", "Audi", "Peugeot", "Fiat", "Dacia"]
+  },
+  "faq": {
+    "title": "Questions before your visit",
+    "items": [
+      {
+        "question": "Do I need to book, or can I just drive in?",
+        "answer": "Booking is best, because then the bay and the parts are ready. We keep one slot free every day for cars that will not wait, so call first and we will tell you when to come."
+      },
+      {
+        "question": "Will you do extra work without asking me?",
+        "answer": "Never. If we find something else, we send photos by SMS with the price and wait for your answer before we touch it."
+      },
+      {
+        "question": "Can I bring my own parts?",
+        "answer": "Yes, we will fit them. The 12 month warranty then covers our labour, and the part itself is covered by its seller."
+      },
+      {
+        "question": "How long will the car stay with you?",
+        "answer": "Most jobs from the price list are done the same day. You get the expected pick-up time with the estimate, and we call if anything changes."
+      },
+      {
+        "question": "How can I pay?",
+        "answer": "By card, by bank transfer or in cash when you collect the car. Companies get an invoice with the repair order attached."
+      }
+    ]
+  },
+  "reviews": {
+    "title": "What drivers say",
+    "score": "4.9",
+    "count": "128 reviews",
+    "photo": { "src": "/images/demo/reviews-customer.webp", "alt": "Torque mechanics talking a customer through the repair beside her car" },
+    "items": [
+      {
+        "name": "M.K.",
+        "avatar": "/images/demo/avatars/review-01.webp",
+        "car": "VW Golf VII",
+        "rating": 5,
+        "date": "12 Sep 2026",
+        "text": "They gave me the price before the work started. Same amount on the invoice."
+      },
+      {
+        "name": "T.W.",
+        "avatar": "/images/demo/avatars/review-02.webp",
+        "car": "Skoda Octavia III",
+        "rating": 5,
+        "date": "2 Oct 2026",
+        "text": "Diagnosis in an hour and the result on paper. No beating around the bush."
+      },
+      {
+        "name": "A.D.",
+        "avatar": "/images/demo/avatars/review-03.webp",
+        "car": "Opel Corsa D",
+        "rating": 5,
+        "date": "18 Sep 2026",
+        "text": "Air conditioning recharged and the leak found. I will come back for the service."
+      },
+      {
+        "name": "P.S.",
+        "avatar": "/images/demo/avatars/review-04.webp",
+        "car": "Nissan Qashqai",
+        "rating": 4,
+        "date": "5 Aug 2026",
+        "text": "Timing belt done in one day and they kept the old parts for me. The part took longer to arrive than I wanted."
+      },
+      {
+        "name": "J.L.",
+        "avatar": "/images/demo/avatars/review-05.webp",
+        "car": "Toyota Yaris",
+        "rating": 5,
+        "date": "26 Jul 2026",
+        "text": "The mechanic explained what he replaced and why. That is rare."
+      },
+      {
+        "name": "K.B.",
+        "avatar": "/images/demo/avatars/review-06.webp",
+        "car": "Dacia Sandero",
+        "rating": 5,
+        "date": "9 Oct 2026",
+        "text": "Battery and tyres done while I waited. The price on the sheet was the price I paid."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Visit or call",
+    "intro": "Book a slot online or call us. Tell us the make, model and what the car does.",
+    "hoursTitle": "Opening hours",
+    "hours": [
+      { "days": "Monday to Friday", "time": "8:00 AM to 6:00 PM" },
+      { "days": "Saturday", "time": "9:00 AM to 2:00 PM" }
+    ],
+    "addressTitle": "Address",
+    "phoneLabel": "Phone",
+    "mapLabel": "Map of the workshop",
+    "formTitle": "Book a slot"
+  }
+}

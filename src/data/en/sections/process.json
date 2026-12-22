@@ -1,0 +1,18 @@
+{
+  "title": "From the first call to the finished car.",
+  "description": "Three steps, one written estimate and no surprises on the invoice.",
+  "steps": [
+    {
+      "title": "Book a slot",
+      "description": "Tell us the symptoms by phone or through the form. We confirm a time the same day."
+    },
+    {
+      "title": "Diagnosis and estimate",
+      "description": "We find the fault and write the estimate. You approve it or decline it."
+    },
+    {
+      "title": "Repair and handover",
+      "description": "We fix what you approved, show you the old parts and explain the warranty."
+    }
+  ]
+}

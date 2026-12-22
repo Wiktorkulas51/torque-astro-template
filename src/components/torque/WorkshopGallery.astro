@@ -1,0 +1,81 @@
+---
+// „Zajrzyj do warsztatu”: pozioma taśma stanowisk. Przewija się palcem, kółkiem i strzałkami.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { home } = getContent(locale);
+const t = useTranslations(locale);
+const workshop = home.workshop;
+---
+
+<section class="tq-band tq-band--light tq-gallery" data-tq-gallery>
+  <div class="tq-wrap">
+    <header class="tq-head">
+      <h2 class="tq-h2">{keepShortWords(workshop.title)}</h2>
+      <div class="tq-head__aside tq-gallery__aside">
+        <p class="tq-lead tq-muted">{keepShortWords(workshop.intro)}</p>
+        <div class="tq-gallery__controls flex gap-2">
+          <button type="button" class="tq-round" aria-label={t('torque.galleryPrev')} data-tq-prev>
+            <TorqueIcon name="arrow-left" size={18} />
+          </button>
+          <button type="button" class="tq-round" aria-label={t('torque.galleryNext')} data-tq-next>
+            <TorqueIcon name="arrow-right" size={18} />
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <ul class="tq-gallery__track m-0 grid grid-flow-col auto-cols-[min(82vw,34rem)] gap-x-[clamp(1.5rem,1rem+2vw,3rem)] pt-[var(--tq-frame-shift)] pr-[var(--tq-edge)] pb-2 pl-[var(--tq-edge)] [list-style:none] snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [scroll-padding-inline:var(--tq-edge)] min-[64rem]:auto-cols-[36rem]" data-tq-track>
+    {workshop.bays.map((bay, index) => (
+      <li class="tq-gallery__item snap-start box-border grid content-start min-w-0 grid-cols-[minmax(0,1fr)] gap-5 pr-[var(--tq-frame-shift)]">
+        <figure class="tq-frame tq-gallery__frame aspect-[4/3]">
+          <img src={bay.image} alt={bay.alt} width="1200" height="900" loading="lazy" decoding="async" />
+        </figure>
+        <div class="tq-gallery__caption grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-t-(color:--tq-line-light) pt-4">
+          <span class="tq-gallery__no tq-num font-semibold text-(color:--tq-red)">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <p class="tq-h3 m-0">{bay.name}</p>
+            <p class="tq-muted m-0 mt-1.5 text-[0.9375rem]">{bay.caption}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  function initGallery() {
+    document.querySelectorAll<HTMLElement>('[data-tq-gallery]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+      const track = root.querySelector<HTMLElement>('[data-tq-track]');
+      const prev = root.querySelector<HTMLButtonElement>('[data-tq-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-tq-next]');
+      if (!track) return;
+
+      const step = () => {
+        const item = track.querySelector<HTMLElement>('li');
+        return item ? item.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth - 2;
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft >= max;
+      };
+      const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth }));
+      next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  }
+
+  initGallery();
+  document.addEventListener('astro:after-swap', initGallery);
+</script>

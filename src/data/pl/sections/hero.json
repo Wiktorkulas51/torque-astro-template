@@ -1,0 +1,21 @@
+{
+  "title": "Mówimy cenę, zanim dotkniemy auta.",
+  "description": "Mechanika i diagnostyka komputerowa w Łodzi. Diagnoza w jeden dzień, pisemna wycena i części do wglądu.",
+  "primaryCta": {
+    "label": "Zrób zlecenie naprawy",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Zobacz nasze realizacje",
+    "href": "/repairs/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 128 opinii"
+  },
+  "image": {
+    "alt": "Mechanik w niebieskim kombinezonie sprawdza silnik auta",
+    "placeholder": "Miejsce na zdjęcie, 4:5. Mechanik przy pracy w warsztacie."
+  },
+  "imageNote": "Diagnoza w 1 dzień, cena przed naprawą"
+}

@@ -1,0 +1,74 @@
+---
+// Nagłówek podstrony: ciemny pas, okruszki, H1 i zdjęcie w tej samej ramce z przesuniętym obrysem co hero.
+// Bez zdjęcia (strony prawne) obrys otacza sam tytuł. Fakty (czas, cena od) stoją pod tekstem jak na karcie zlecenia.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { localizeHref } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+type Crumb = { label: string; href?: string };
+type Action = { label: string; href: string };
+
+interface Props {
+  title: string;
+  pageLabel?: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+  action?: Action;
+  image?: { src?: string; alt: string };
+  facts?: { label: string; value: string }[];
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { breadcrumbs: crumbsContent } = getContent(locale);
+const {
+  title,
+  pageLabel = title,
+  lead,
+  breadcrumbs = [{ label: crumbsContent.homeLabel, href: localizeHref('/', locale) }, { label: pageLabel }],
+  action,
+  image,
+  facts = [],
+} = Astro.props;
+const hasImage = Boolean(image?.src);
+---
+
+<section class:list={['tq-page-head', !hasImage && 'tq-page-head--plain']}>
+  <div class="tq-wrap tq-page-head__grid">
+    <div class="tq-page-head__text">
+      <nav aria-label={t('pageHero.breadcrumbs')}>
+        <ol class="tq-crumbs">
+          {breadcrumbs.map((crumb) => (
+            <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+      <h1 class="tq-h1 tq-page-head__title">{keepShortWords(title)}</h1>
+      {lead && <p class="tq-lead">{keepShortWords(lead)}</p>}
+      {action && (
+        <a class="tq-btn" href={action.href}>
+          {action.label}
+          <span class="tq-btn__icon"><TorqueIcon name="arrow-right" size={18} /></span>
+        </a>
+      )}
+      {facts.length > 0 && (
+        <dl class="tq-page-head__facts">
+          {facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd class="tq-num">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+    {hasImage && (
+      <figure class="tq-frame tq-page-head__media">
+        <img src={image!.src} alt={image!.alt} width="1200" height="900" fetchpriority="high" decoding="async" />
+      </figure>
+    )}
+  </div>
+</section>

@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Hamulce, rozrząd i zawieszenie",
+    "description": "Klocki i tarcze od 320 zł za oś, rozrząd od 1 400 zł i zawieszenie od 350 zł. Pisemna wycena przed pracą. Łódź."
+  },
+  "label": "Hamulce i mechanika",
+  "heroImage": {
+    "src": "/images/demo/service-brakes.webp",
+    "alt": "Tarcza i klocek hamulcowy na stole warsztatowym",
+    "note": "Hamulce od 320 zł za oś"
+  },
+  "tagline": "Usługi, hamulce i mechanika",
+  "title": "Hamulce, rozrząd i zawieszenie, wycenione przed pracą.",
+  "lead": "Części, które zatrzymują auto, prowadzą je i utrzymują silnik w rytmie. Każda praca zaczyna się od pisemnej wyceny.",
+  "sections": [
+    {
+      "heading": "Hamulce",
+      "body": "Klocki, tarcze i płyn hamulcowy. Mierzymy grubość klocków i tarcz oraz pokazujemy zużyte części, zanim cokolwiek zamontujemy."
+    },
+    {
+      "heading": "Rozrząd",
+      "body": "Pasek, rolki i pompa wody w jednym zleceniu, zwykle w jeden dzień roboczy. Przed zapisem sprawdzamy przebieg i limity wiekowe dla Twojego silnika."
+    },
+    {
+      "heading": "Zawieszenie",
+      "body": "Tuleje, łączniki i kontrola geometrii. Zużyte zawieszenie zmienia zużycie opon, więc sprawdzamy opony, gdy auto jest w górze."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "Co obejmuje praca",
+    "columns": { "item": "Zakres", "time": "Czas", "price": "Od" },
+    "items": [
+      { "name": "Klocki i tarcze, za oś", "time": "1,5 godz.", "priceFrom": "320 zł" },
+      { "name": "Wymiana płynu hamulcowego", "time": "30 min", "priceFrom": "120 zł" },
+      { "name": "Pasek rozrządu, rolki i pompa wody", "time": "6 godz.", "priceFrom": "1 400 zł" },
+      { "name": "Tuleje i łączniki zawieszenia", "time": "2 godz.", "priceFrom": "350 zł" },
+      { "name": "Kontrola geometrii kół", "time": "45 min", "priceFrom": "150 zł" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/service-timing.webp", "alt": "Komplet rozrządu na stole, pasek i rolki" },
+      { "src": "/images/demo/bay-lift.webp", "alt": "Samochód na podnośniku w czystym stanowisku warsztatu" }
+    ],
+    "faqTitle": "Pytania o hamulce i mechanikę",
+    "faq": [
+      {
+        "question": "Czy używacie oryginalnych części?",
+        "answer": "Używamy części zgodnych ze specyfikacją producenta. Możesz poprosić o oryginalne, a wyceniamy obie opcje."
+      },
+      {
+        "question": "Dlaczego wymieniać pasek rozrządu, zanim pęknie?",
+        "answer": "W wielu silnikach zerwany pasek uszkadza zawory i tłoki. Interwały zależą od silnika, więc najpierw sprawdzamy książkę serwisową i przebieg."
+      },
+      {
+        "question": "Czy mogę odebrać auto tego samego dnia?",
+        "answer": "Hamulce i zawieszenie często tak. Rozrząd zajmuje większość dnia roboczego, więc godzinę odbioru ustalamy przy zapisie."
+      }
+    ]
+  }
+}

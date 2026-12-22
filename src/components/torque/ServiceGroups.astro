@@ -1,0 +1,64 @@
+---
+// Trzy działy warsztatu jako szerokie wiersze ze zdjęciem w ramce, naprzemiennie. Przy każdym najniższa cena od
+// z cennika strony głównej, żeby katalog i cennik mówiły to samo.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { servicesPage, home } = content;
+const groups = [
+  { id: 'service-one', page: content.servicesServiceOnePage },
+  { id: 'service-two', page: content.servicesServiceTwoPage },
+  { id: 'service-three', page: content.servicesServiceThreePage },
+] as const;
+
+const items = groups.map((group, index) => {
+  const href = routePath(group.id, locale);
+  const prices = home.services.items.filter((item) => item.href === href);
+  const section = servicesPage.sections[index];
+  return {
+    href,
+    title: section?.heading ?? group.page.label,
+    body: section?.body ?? group.page.lead,
+    image: group.page.heroImage,
+    positions: prices.map((item) => ({ name: item.name, price: item.priceFrom })),
+    cta: group.page.label,
+  };
+});
+---
+
+<section class="tq-band tq-band--light tq-groups">
+  <div class="tq-wrap">
+    <ol class="tq-groups__list m-0 grid list-none gap-[clamp(4rem,3rem+4vw,7rem)] p-0">
+      {items.map((item, index) => (
+        <li class="tq-group grid items-center gap-10 min-[64rem]:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] min-[64rem]:gap-[clamp(3rem,2rem+3vw,6rem)]">
+          <figure class="tq-frame tq-group__media aspect-[3/2]">
+            {item.image?.src && <img src={item.image.src} alt={item.image.alt} width="1200" height="800" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />}
+          </figure>
+          <div class="tq-group__text grid content-center justify-items-start gap-5">
+            <span class="tq-group__no tq-num font-semibold text-(color:--tq-red)">{String(index + 1).padStart(2, '0')}</span>
+            <h2 class="tq-h2 tq-group__title">{keepShortWords(item.title)}</h2>
+            <p class="tq-muted m-0 max-w-[34rem] text-[1.0625rem]">{keepShortWords(item.body)}</p>
+            {item.positions.length > 0 && (
+              <ul class="tq-group__prices m-0 w-full max-w-[30rem] list-none border-t-2 border-t-(color:--tq-ink) p-0">
+                {item.positions.map((position) => (
+                  <li class="flex justify-between gap-4 border-b border-b-(color:--tq-line-light) py-3"><span>{position.name}</span><strong class="tq-num font-[family-name:var(--tq-display)] text-[1.125rem] font-medium whitespace-nowrap">{t('torque.from')} {position.price}</strong></li>
+                ))}
+              </ul>
+            )}
+            <a class="tq-link" href={item.href} aria-label={`${t('torque.seeScope')}: ${item.title}`}>
+              {t('torque.seeScope')}
+              <TorqueIcon name="arrow-right" size={18} />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

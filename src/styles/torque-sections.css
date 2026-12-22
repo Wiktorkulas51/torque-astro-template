@@ -1,0 +1,517 @@
+/* Torque: galeria warsztatu, pas zasad, marki, opinie i kontakt. */
+
+/* ---------- Galeria stanowisk ---------- */
+
+.tq-gallery__aside {
+  gap: 1.5rem;
+}
+
+/* Zmienna krawędzi zostaje w CSS: track używa jej w paddingu i scroll-padding z markupu. */
+.tq-gallery__track {
+  --tq-edge: max(var(--tq-gutter), calc((100vw - var(--tq-wrap)) / 2));
+}
+
+.tq-gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.tq-gallery__frame {
+  --tq-frame-color: var(--tq-line-light-strong);
+  margin: 0;
+  min-width: 0;
+}
+
+.tq-gallery__item:hover .tq-gallery__frame {
+  --tq-frame-color: var(--tq-red);
+}
+
+
+/* ---------- Pas zasad ---------- */
+
+/* Dolny odstęp zostaje tutaj: .tq-h2 ustawia margin unlayered i wygrałby z klasą Tailwinda. */
+.tq-rules__title {
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+/* Font-size zostaje tutaj: .tq-h3 ustawia go unlayered, więc klasa Tailwinda by przegrała. */
+.tq-rules__name {
+  font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (min-width: 72rem) {
+  .tq-rules__item {
+    padding: 2rem 2rem 0.5rem;
+    border-bottom: 0;
+    border-left: 1px solid rgb(255 255 255 / 0.35);
+  }
+
+  .tq-rules__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- Marki ---------- */
+
+.tq-brands {
+  display: grid;
+  gap: 1.5rem 4rem;
+  padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+}
+
+.tq-brands__text {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.tq-brands__text p {
+  margin: 0;
+  max-width: 22rem;
+}
+
+.tq-brands__title {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.tq-brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--tq-display);
+  font-size: clamp(1.625rem, 1.1rem + 2.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Co druga marka w obrysie: rytm jak na tablicy z naklejanych liter. */
+.tq-brands__list li:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--tq-ink);
+}
+
+@media (min-width: 64rem) {
+  .tq-brands {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+}
+
+/* ---------- Opinie ---------- */
+
+.tq-reviews__score {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.tq-reviews__score p {
+  margin: 0.25rem 0 0;
+}
+
+.tq-reviews__big {
+  font-family: var(--tq-display);
+  font-size: clamp(3.5rem, 2.8rem + 2.4vw, 5rem);
+  font-weight: 600;
+  line-height: 0.9;
+}
+
+@media (min-width: 64rem) {
+  .tq-reviews__score {
+    justify-self: end;
+  }
+}
+
+.tq-reviews__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+  column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+}
+
+.tq-review {
+  break-inside: avoid;
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--tq-line-light-strong);
+}
+
+.tq-review__text {
+  margin: 0;
+}
+
+.tq-review__text p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.tq-review__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--tq-on-light-muted);
+}
+
+.tq-review__who {
+  align-items: center;
+}
+
+.tq-review__avatar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: var(--tq-paper);
+}
+
+.tq-review:nth-child(3n + 2) .tq-review__avatar {
+  background: #3a3c42;
+}
+
+.tq-review:nth-child(3n) .tq-review__avatar {
+  background: var(--tq-red);
+}
+
+.tq-review__person {
+  display: grid;
+  line-height: 1.3;
+}
+
+.tq-review__who strong {
+  color: var(--tq-ink);
+}
+
+.tq-review__date {
+  margin-left: auto;
+}
+
+@media (min-width: 48rem) {
+  .tq-reviews__list {
+    columns: 2;
+  }
+}
+
+@media (min-width: 72rem) {
+  .tq-reviews__list {
+    columns: 3;
+  }
+}
+
+/* Na stronie głównej obok opinii stoi zdjęcie ekipy z klientką, w tym samym przesuniętym obrysie co hero. */
+.tq-reviews__body--photo {
+  display: grid;
+  gap: clamp(2rem, 1rem + 2vw, 3rem);
+}
+
+.tq-reviews__photo {
+  margin: var(--tq-frame-shift) var(--tq-frame-shift) 0 0;
+  aspect-ratio: 4 / 3;
+}
+
+.tq-reviews__photo img {
+  object-position: 47% 40%;
+}
+
+@media (min-width: 72rem) {
+  .tq-reviews__body--photo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(2.5rem, 1rem + 3vw, 4.5rem);
+  }
+
+  .tq-reviews__body--photo .tq-reviews__list {
+    columns: 2;
+  }
+
+  .tq-reviews__photo {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ---------- Kontakt ---------- */
+
+.tq-contact__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+.tq-contact__info {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.tq-contact__label {
+  display: block;
+  margin: 0 0 0.75rem;
+  font-family: var(--tq-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-hours {
+  margin: 0;
+  border-top: 2px solid var(--tq-on-dark);
+}
+
+.tq-hours__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--tq-line-dark);
+}
+
+.tq-hours__row dt {
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-hours__row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tq-contact__facts {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.tq-contact__fact {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  color: var(--tq-on-dark);
+  text-decoration: none;
+}
+
+.tq-contact__fact > .tq-icon {
+  flex: none;
+  color: var(--tq-red);
+  margin-top: 0.125rem;
+}
+
+.tq-contact__fact > span {
+  display: grid;
+  align-content: start;
+}
+
+.tq-contact__fact .tq-contact__label {
+  margin-bottom: 0.25rem;
+}
+
+.tq-contact__fact strong {
+  font-family: var(--tq-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a.tq-contact__fact:hover strong {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .tq-contact__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tq-contact__fact > span > span:not(.tq-contact__label) {
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-contact__fact strong {
+  color: var(--tq-on-dark);
+}
+
+.tq-contact__fact p strong,
+p.tq-contact__fact strong {
+  font-family: var(--tq-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Schematyczna mapa: bloki kwartałów, ulice i czerwona pinezka na głównej ulicy. */
+.tq-map {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--tq-radius);
+  overflow: hidden;
+  border: 1px solid var(--tq-line-dark);
+}
+
+.tq-map > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tq-map__ground {
+  fill: var(--tq-ink-raised);
+}
+
+.tq-map__blocks path {
+  fill: rgb(242 242 239 / 0.04);
+}
+
+.tq-map__streets path {
+  stroke: rgb(242 242 239 / 0.16);
+  stroke-width: 10;
+  fill: none;
+}
+
+.tq-map__main {
+  stroke: rgb(242 242 239 / 0.3);
+  stroke-width: 18;
+  fill: none;
+}
+
+.tq-map__pin circle {
+  fill: var(--tq-red);
+}
+
+.tq-map__pin .tq-map__halo {
+  fill: rgb(217 54 43 / 0.22);
+}
+
+.tq-map__label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--tq-radius-sm);
+  background: var(--tq-paper-bright);
+  color: var(--tq-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tq-map__label .tq-icon {
+  color: var(--tq-red);
+}
+
+@media (min-width: 64rem) {
+  .tq-contact__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 2rem + 3vw, 6rem);
+  }
+}
+
+/* Formularz na „papierze” karty zlecenia. */
+.tq-contact .contact-form {
+  background: var(--tq-paper-bright);
+  color: var(--tq-ink);
+  border-radius: var(--tq-radius);
+  box-shadow: none;
+  border: 0;
+}
+
+.tq-contact .contact-form .ui-form-input,
+.tq-contact .contact-form .ui-form-textarea,
+.tq-contact .contact-form .contact-select__trigger {
+  border-radius: var(--tq-radius-sm);
+  background: #fff;
+  border-color: var(--tq-line-light);
+}
+
+.tq-contact .contact-form .ui-form-input:focus,
+.tq-contact .contact-form .ui-form-textarea:focus,
+.tq-contact .contact-form .contact-select__trigger:focus-visible {
+  border-color: var(--tq-ink);
+  box-shadow: 0 0 0 3px rgb(217 54 43 / 0.18);
+}
+
+.contact-form .contact-form__consent {
+  display: block;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--tq-on-light-muted);
+}
+
+.contact-form .contact-form__consent a {
+  color: var(--tq-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-form .contact-form__required {
+  color: var(--tq-red);
+}
+
+/* Przycisk wysyłki w języku przycisków Torque: płaska czerwień bez cienia, ten sam promień i wysokość. */
+.contact-form [data-contact-submit] {
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border-radius: var(--tq-radius);
+  background: var(--tq-red);
+  color: #fff;
+  box-shadow: none;
+  font-weight: 600;
+  transition: background-color 0.35s var(--tq-ease);
+}
+
+.contact-form [data-contact-submit]:hover {
+  background: var(--tq-red-deep);
+  box-shadow: none;
+  transform: none;
+}
+
+.contact-form [data-contact-submit]::after {
+  display: none;
+}
+
+.contact-form .contact-form__status {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--tq-ink);
+}
+
+/* Microinteractions: a quarter turn like a tightened nut, the brand's torque motif. */
+.tq-rules__item > svg {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tq-rules__item:hover > svg {
+  transform: rotate(-30deg);
+}
+
+.tq-bar__logo .tq-wordmark__mark {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tq-bar__logo:hover .tq-wordmark__mark,
+.tq-bar__logo:focus-visible .tq-wordmark__mark {
+  transform: rotate(60deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-rules__item > svg,
+  .tq-bar__logo .tq-wordmark__mark {
+    transition: none;
+  }
+
+  .tq-rules__item:hover > svg,
+  .tq-bar__logo:hover .tq-wordmark__mark,
+  .tq-bar__logo:focus-visible .tq-wordmark__mark {
+    transform: none;
+  }
+}

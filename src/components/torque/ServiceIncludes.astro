@@ -1,0 +1,58 @@
+---
+// „Co obejmuje”: zakres usługi w tym samym układzie co cennik na stronie głównej, obok zdjęcia z pracy.
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+interface Props {
+  title: string;
+  columns: { item: string; time: string; price: string };
+  items: { name: string; time: string; priceFrom: string }[];
+  gallery?: { src: string; alt: string }[];
+  note?: string;
+}
+
+const { title, columns, items, gallery = [], note } = Astro.props;
+const pad = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="tq-band tq-band--light tq-includes">
+  <div class="tq-wrap">
+    <header class="tq-head">
+      <h2 class="tq-h2">{keepShortWords(title)}</h2>
+    </header>
+    <div class:list={['tq-includes__grid grid items-start gap-12 min-[64rem]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] min-[64rem]:gap-[clamp(3rem,2rem+3vw,6rem)]', gallery.length === 0 && 'tq-includes__grid--solo']}>
+      <div>
+        <div class="tq-includes__table border-t-2 border-t-(color:--tq-ink)" role="table">
+          <div class="tq-includes__row tq-includes__row--head grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-b-(color:--tq-line-light) py-[1.125rem] min-[48rem]:grid-cols-[minmax(0,1fr)_9rem_9rem]" role="row">
+            <span role="columnheader">{columns.item}</span>
+            <span role="columnheader">{columns.time}</span>
+            <span role="columnheader">{columns.price}</span>
+          </div>
+          {items.map((item, index) => (
+            <div class="tq-includes__row grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-b-(color:--tq-line-light) py-[1.125rem] min-[48rem]:grid-cols-[minmax(0,1fr)_9rem_9rem]" role="row">
+              <span role="cell" class="tq-includes__name flex items-baseline gap-4 font-semibold">
+                <span class="tq-includes__no tq-num text-[0.8125rem] text-(color:--tq-on-light-muted)">{pad(index)}</span>
+                {item.name}
+              </span>
+              <span role="cell" class="tq-includes__time inline-flex items-center gap-1.5 pl-[2.125rem] text-[0.9375rem] text-(color:--tq-on-light-muted)">
+                <TorqueIcon name="clock" size={16} />
+                {item.time}
+              </span>
+              <span role="cell" class="tq-includes__price tq-num justify-self-end font-[family-name:var(--tq-display)] text-[1.375rem] font-medium whitespace-nowrap">{item.priceFrom}</span>
+            </div>
+          ))}
+        </div>
+        {note && <p class="tq-prices__note">{note}</p>}
+      </div>
+      {gallery.length > 0 && (
+        <div class="tq-includes__media grid gap-[calc(var(--tq-frame-shift)*2.5)] pt-[var(--tq-frame-shift)] pr-[var(--tq-frame-shift)]">
+          {gallery.map((image) => (
+            <figure class="tq-frame tq-includes__frame aspect-[3/2]">
+              <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

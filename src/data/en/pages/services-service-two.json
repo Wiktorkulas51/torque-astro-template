@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Brakes, timing belts and suspension in Łódź, quoted first",
+    "description": "Brake pads and discs from 320 PLN per axle, timing belts from 1,400 PLN and suspension from 350 PLN. You get a written estimate before any work starts."
+  },
+  "label": "Brakes and mechanics",
+  "heroImage": {
+    "src": "/images/demo/service-brakes.webp",
+    "alt": "Brake disc and pads on a workshop table",
+    "note": "Brakes from 320 PLN per axle"
+  },
+  "tagline": "Services, brakes and mechanics",
+  "title": "Brakes, belts and suspension, quoted before we start.",
+  "lead": "The parts that stop the car, steer it and keep the engine in time. Each job starts with a written estimate.",
+  "sections": [
+    {
+      "heading": "Brakes",
+      "body": "Pads, discs and brake fluid. We measure the pad and disc thickness and show you the worn parts before anything is fitted."
+    },
+    {
+      "heading": "Timing belt",
+      "body": "Belt, rollers and water pump in one job, usually within one working day. We check the mileage and age limits for your engine before you book."
+    },
+    {
+      "heading": "Suspension",
+      "body": "Bushings, links and a geometry check. Worn suspension changes tyre wear, so we check the tyres while the car is up."
+    }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "What the job covers",
+    "columns": { "item": "Scope", "time": "Time", "price": "From" },
+    "items": [
+      { "name": "Brake pads and discs, per axle", "time": "1.5 h", "priceFrom": "320 PLN" },
+      { "name": "Brake fluid change", "time": "30 min", "priceFrom": "120 PLN" },
+      { "name": "Timing belt, rollers and water pump", "time": "6 h", "priceFrom": "1,400 PLN" },
+      { "name": "Suspension bushings and links", "time": "2 h", "priceFrom": "350 PLN" },
+      { "name": "Wheel alignment check", "time": "45 min", "priceFrom": "150 PLN" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/service-timing.webp", "alt": "Timing belt kit on a workshop table, belt and rollers" },
+      { "src": "/images/demo/bay-lift.webp", "alt": "Car on a lift in a clean workshop bay" }
+    ],
+    "faqTitle": "Questions about brakes and mechanics",
+    "faq": [
+      {
+        "question": "Do you use original parts?",
+        "answer": "We use parts that match the manufacturer specification. You can ask for original parts, and we quote both options."
+      },
+      {
+        "question": "Why replace a timing belt before it breaks?",
+        "answer": "On many engines a broken belt damages valves and pistons. Replacement intervals depend on the engine, so we check the service book and the mileage first."
+      },
+      {
+        "question": "Can I collect the car the same day?",
+        "answer": "Brakes and suspension often, yes. A timing belt takes most of a working day, so we agree on the collection time when you book."
+      }
+    ]
+  }
+}

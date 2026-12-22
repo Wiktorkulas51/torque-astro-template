@@ -1,0 +1,416 @@
+/* Torque: wspólne tokeny i klocki szablonu warsztatu.
+   Rytm strony to pasy grafitu i jasnej szarości, czerwień jest jedynym akcentem.
+   Motywy: przesunięty obrys za zdjęciem i kreski pomiaru jak na karcie zlecenia. */
+
+:root {
+  --tq-ink: #1a1b1f;
+  --tq-ink-deep: #121317;
+  --tq-ink-raised: #25272c;
+  --tq-paper: #f2f2ef;
+  --tq-paper-bright: #fbfbf9;
+  --tq-red: #d9362b;
+  --tq-red-deep: #b92a20;
+  --tq-on-dark: #f2f2ef;
+  --tq-on-dark-muted: #a9abb1;
+  --tq-on-light-muted: #5c5e64;
+  --tq-line-dark: rgb(242 242 239 / 0.14);
+  --tq-line-dark-strong: rgb(242 242 239 / 0.32);
+  --tq-line-light: rgb(26 27 31 / 0.14);
+  --tq-line-light-strong: rgb(26 27 31 / 0.85);
+  --tq-star: #f2b53a;
+
+  /* Komponenty Torquea (formularz, strony prawne) biorą kolor z tokenów marki. */
+  --color-brand-primary: var(--tq-red);
+  --color-primary: var(--tq-red);
+  --color-brand-dark: var(--tq-ink);
+  --color-brand-light: var(--tq-paper);
+  --ui-bg-page: var(--tq-paper);
+  --ui-text-on-light: var(--tq-ink);
+  --ui-button-radius: var(--tq-radius);
+
+  --tq-display: var(--font-heading);
+  --tq-text: var(--font-sans);
+
+  --tq-wrap: 86rem;
+  --tq-gutter: clamp(1.25rem, 0.6rem + 3.2vw, 3.5rem);
+  --tq-section-y: clamp(4.5rem, 3rem + 5vw, 8rem);
+  --tq-radius: 0.5rem;
+  --tq-radius-sm: 0.3125rem;
+  --tq-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tq-frame-shift: 1.125rem;
+
+  --tq-h1: clamp(2.75rem, 1.2rem + 4.3vw, 6rem);
+  --tq-h2: clamp(2.125rem, 1.4rem + 2.8vw, 3.875rem);
+  --tq-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --tq-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+}
+
+@media (max-width: 39.99rem) {
+  :root {
+    --tq-frame-shift: 0.75rem;
+  }
+}
+
+html {
+  background: var(--tq-ink-deep);
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--tq-paper);
+  color: var(--tq-ink);
+  font-family: var(--tq-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--tq-red);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tq-red);
+  outline-offset: 3px;
+}
+
+/* ---------- Pasy i kontener ---------- */
+
+.tq-wrap {
+  width: 100%;
+  max-width: calc(var(--tq-wrap) + 2 * var(--tq-gutter));
+  margin-inline: auto;
+  padding-inline: var(--tq-gutter);
+}
+
+.tq-band {
+  position: relative;
+  padding-block: var(--tq-section-y);
+}
+
+.tq-band--dark {
+  background: var(--tq-ink);
+  color: var(--tq-on-dark);
+}
+
+.tq-band--light {
+  background: var(--tq-paper);
+  color: var(--tq-ink);
+}
+
+.tq-band--red {
+  background: var(--tq-red);
+  color: #fff;
+}
+
+/* ---------- Typografia ---------- */
+
+.tq-h1,
+.tq-h2,
+.tq-h3 {
+  font-family: var(--tq-display);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.tq-h1 {
+  font-size: var(--tq-h1);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.tq-h2 {
+  font-size: var(--tq-h2);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.tq-h3 {
+  font-size: var(--tq-h3);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+}
+
+.tq-lead {
+  font-size: var(--tq-lead);
+  line-height: 1.55;
+  max-width: 38rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.tq-band--dark .tq-lead,
+.tq-band--dark .tq-muted {
+  color: var(--tq-on-dark-muted);
+}
+
+.tq-band--light .tq-muted {
+  color: var(--tq-on-light-muted);
+}
+
+.tq-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- Nagłówek sekcji: tytuł po lewej na linijce z kreskami pomiaru ---------- */
+
+.tq-head {
+  display: grid;
+  gap: 1.25rem 3rem;
+  padding-top: 1.5rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  position: relative;
+}
+
+.tq-head::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.75rem;
+  border-top: 2px solid currentColor;
+  background: var(--tq-ruler);
+  opacity: 0.9;
+}
+
+.tq-head__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 64rem) {
+  .tq-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+/* Linijka: krótkie kreski co 8 px, dłuższe co 40 px. Kolor bierze z currentColor sekcji. */
+:root {
+  --tq-ruler:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 40px) top left / 100% 0.75rem no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8px) top left / 100% 0.375rem no-repeat;
+}
+
+/* ---------- Przyciski ---------- */
+
+.tq-btn {
+  --tq-btn-bg: var(--tq-red);
+  --tq-btn-fg: #fff;
+  --tq-btn-border: var(--tq-red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0 0.5rem 0 1.375rem;
+  border: 1.5px solid var(--tq-btn-border);
+  border-radius: var(--tq-radius);
+  background: var(--tq-btn-bg);
+  color: var(--tq-btn-fg);
+  font-family: var(--tq-text);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--tq-ease),
+    border-color 0.35s var(--tq-ease),
+    color 0.35s var(--tq-ease);
+}
+
+.tq-btn__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  transition: transform 0.45s var(--tq-ease), background-color 0.35s var(--tq-ease);
+}
+
+.tq-btn:hover {
+  --tq-btn-bg: var(--tq-red-deep);
+  --tq-btn-border: var(--tq-red-deep);
+}
+
+.tq-btn:hover .tq-btn__icon {
+  transform: translateX(3px);
+  background: rgb(255 255 255 / 0.24);
+}
+
+.tq-btn--ghost {
+  --tq-btn-bg: transparent;
+  --tq-btn-fg: currentColor;
+  --tq-btn-border: var(--tq-line-dark-strong);
+  padding-right: 1.375rem;
+}
+
+.tq-band--light .tq-btn--ghost {
+  --tq-btn-border: var(--tq-line-light-strong);
+}
+
+.tq-btn--ghost:hover {
+  --tq-btn-bg: transparent;
+  --tq-btn-border: var(--tq-red);
+  --tq-btn-fg: currentColor;
+}
+
+.tq-btn--block {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Okrągły przycisk ze strzałką: galeria i linki w wierszach. */
+.tq-round {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--tq-ease),
+    border-color 0.35s var(--tq-ease),
+    color 0.35s var(--tq-ease),
+    transform 0.45s var(--tq-ease);
+}
+
+.tq-round:hover:not(:disabled) {
+  background: var(--tq-red);
+  border-color: var(--tq-red);
+  color: #fff;
+}
+
+.tq-round:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Link tekstowy z podkreśleniem rysowanym od lewej. */
+.tq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat;
+  padding-bottom: 0.125rem;
+  transition: background-size 0.45s var(--tq-ease), color 0.3s var(--tq-ease);
+}
+
+.tq-link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- Ramka z przesuniętym obrysem ---------- */
+
+.tq-frame {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-width: 0;
+}
+
+.tq-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid var(--tq-frame-color, var(--tq-red));
+  border-radius: var(--tq-radius);
+  transform: translate(var(--tq-frame-shift), calc(var(--tq-frame-shift) * -1));
+  transition: transform 0.7s var(--tq-ease);
+  pointer-events: none;
+}
+
+.tq-frame:hover::before {
+  transform: translate(calc(var(--tq-frame-shift) * 0.55), calc(var(--tq-frame-shift) * -0.55));
+}
+
+.tq-frame img {
+  border-radius: var(--tq-radius);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--tq-ink-raised);
+}
+
+/* Chip na zdjęciu: jasna etykieta z czerwonym znacznikiem. */
+.tq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+  border-radius: var(--tq-radius-sm);
+  background: var(--tq-paper-bright);
+  color: var(--tq-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55);
+}
+
+.tq-chip .tq-icon {
+  color: var(--tq-red);
+}
+
+/* Gwiazdki ocen. */
+.tq-stars {
+  display: inline-flex;
+  gap: 0.125rem;
+  color: var(--tq-star);
+}
+
+.tq-stars .is-off {
+  color: currentColor;
+  opacity: 0.25;
+}
+
+/* Real portrait photos in a stack; the ring separates overlapping faces. */
+.tq-avatars {
+  display: flex;
+}
+
+.tq-avatar {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--tq-ink);
+  background: var(--tq-ink-raised);
+  object-fit: cover;
+}
+
+.tq-avatar + .tq-avatar {
+  margin-left: -0.625rem;
+}
+
+.tq-avatar:nth-child(2) {
+  background: #3a3c42;
+}
+
+.tq-avatar:nth-child(3) {
+  background: var(--tq-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-frame::before,
+  .tq-btn,
+  .tq-btn__icon,
+  .tq-round,
+  .tq-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Everything your car needs, from one workshop.",
+  "description": "Pick a single job or several. Every service starts with the symptoms and ends with a price you approve.",
+  "link": {
+    "label": "All services and prices",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Computer diagnostics",
+      "description": "Fault codes, live data and a written result, from 120 PLN.",
+      "href": "/services/diagnostics/",
+      "image": {
+        "alt": "Mechanic connecting a diagnostic tablet to a car",
+        "placeholder": "Photo slot, 4:3. Diagnostic tablet connected to a car."
+      }
+    },
+    {
+      "title": "Brakes and mechanics",
+      "description": "Pads, discs, timing belts and suspension, quoted before the work.",
+      "href": "/services/brakes-and-mechanics/",
+      "image": {
+        "alt": "Brake disc and pads on a workshop table",
+        "placeholder": "Photo slot, 4:3. Brake parts on a workshop table."
+      }
+    },
+    {
+      "title": "Servicing and air conditioning",
+      "description": "Oil and filters, air conditioning, tyres and battery in one visit.",
+      "href": "/services/servicing-and-air-con/",
+      "image": {
+        "alt": "Air conditioning gauges connected to a car",
+        "placeholder": "Photo slot, 4:3. Gauges connected to a car."
+      }
+    },
+    {
+      "title": "All services and prices",
+      "description": "The full list with times and prices from, in one place.",
+      "href": "/services/",
+      "image": {
+        "alt": "Price list on a workshop board",
+        "placeholder": "Photo slot, 4:3. Price list on a workshop board."
+      }
+    }
+  ]
+}

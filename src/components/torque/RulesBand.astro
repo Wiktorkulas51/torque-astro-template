@@ -1,0 +1,26 @@
+---
+// Czerwony pas zasad: jedyna płaszczyzna w kolorze akcentu, bo to obietnica, którą kierowca ma zapamiętać.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import TorqueIcon, { type TorqueIconName } from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+const { home } = getContent(getLocale(Astro));
+const rules = home.rules;
+const icons: TorqueIconName[] = ['price', 'parts', 'shield', 'camera'];
+---
+
+<section class="tq-band tq-band--red tq-rules">
+  <div class="tq-wrap">
+    <h2 class="tq-h2 tq-rules__title max-w-[18ch]">{keepShortWords(rules.title)}</h2>
+    <ul class="tq-rules__list m-0 grid p-0 [list-style:none] border-t-2 border-t-white min-[48rem]:grid-cols-[repeat(2,minmax(0,1fr))] min-[48rem]:gap-x-10 min-[72rem]:grid-cols-[repeat(4,minmax(0,1fr))] min-[72rem]:gap-x-0">
+      {rules.items.map((rule, index) => (
+        <li class="tq-rules__item grid content-start gap-3.5 border-b border-b-[rgb(255_255_255/0.35)] py-7">
+          <TorqueIcon name={icons[index % icons.length]} size={32} />
+          <h3 class="tq-h3 tq-rules__name">{keepShortWords(rule.title)}</h3>
+          <p class="m-0 max-w-[30rem] text-[rgb(255_255_255/0.88)]">{keepShortWords(rule.text)}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

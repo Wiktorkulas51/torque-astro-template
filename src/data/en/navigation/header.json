@@ -1,0 +1,29 @@
+{
+  "items": [
+    { "label": "About us", "href": "/about/" },
+    {
+      "label": "Services and prices",
+      "href": "/services/",
+      "children": [
+        { "label": "Computer diagnostics", "href": "/services/diagnostics/" },
+        { "label": "Brakes and mechanics", "href": "/services/brakes-and-mechanics/" },
+        { "label": "Servicing and air conditioning", "href": "/services/servicing-and-air-con/" }
+      ]
+    },
+    { "label": "Repairs", "href": "/repairs/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/",
+    "hoverLabel": "Book now"
+  },
+  "aria": {
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "menuExpand": "Expand submenu",
+    "navMain": "Main navigation",
+    "drawer": "Navigation menu",
+    "language": "Language"
+  }
+}

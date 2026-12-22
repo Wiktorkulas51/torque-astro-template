@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Usługi i ceny",
+    "description": "Wymiana oleju, hamulce, rozrząd, klimatyzacja, diagnostyka, zawieszenie, opony i akumulator. Ceny orientacyjne w Łodzi, z robocizną."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "src": "/images/demo/bay-lift.webp",
+    "alt": "Gotowe prace z naszych usług"
+  },
+  "tagline": "Usługi i ceny",
+  "title": "Usługi i ceny od.",
+  "lead": "Wybierz usługę, której potrzebuje auto. Każda cena jest orientacyjna i brutto, z robocizną. Części wyceniamy przed naprawą.",
+  "sections": [
+    {
+      "heading": "Diagnostyka komputerowa",
+      "body": "Kody błędów, dane z czujników i wynik na piśmie, od 120 zł. Pierwszy krok przy każdej kontrolce albo niejasnej usterce."
+    },
+    {
+      "heading": "Hamulce i mechanika",
+      "body": "Klocki i tarcze od 320 zł za oś, rozrząd od 1 400 zł i zawieszenie od 350 zł."
+    },
+    {
+      "heading": "Serwis i klimatyzacja",
+      "body": "Olej i filtry od 249 zł, klimatyzacja od 290 zł, opony sezonowe od 120 zł i akumulatory od 50 zł."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  }
+}

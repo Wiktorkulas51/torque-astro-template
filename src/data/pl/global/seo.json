@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Torque Serwis | Mechanika i diagnostyka samochodowa w Łodzi",
+  "defaultDescription": "Mechanika, diagnostyka komputerowa i opony w Łodzi. Cenę poznasz przed każdą naprawą.",
+  "defaultOgImage": "/og-image.png",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

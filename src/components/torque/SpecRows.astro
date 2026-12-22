@@ -1,0 +1,30 @@
+---
+// Treść podstrony jako wiersze karty technicznej: tytuł po lewej, odpowiedź po prawej, mocna linia nad całością.
+import { keepShortWords } from '@utils/typography';
+interface Props {
+  sections: { heading: string; body: string }[];
+  title?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { sections, title, tone = 'light', class: className } = Astro.props;
+---
+
+<section class:list={['tq-band', `tq-band--${tone}`, 'tq-spec', className]}>
+  <div class="tq-wrap">
+    {title && (
+      <header class="tq-head">
+        <h2 class="tq-h2">{keepShortWords(title)}</h2>
+      </header>
+    )}
+    <div class="tq-spec__rows border-t-2 border-t-current">
+      {sections.map((section) => (
+        <div class="tq-spec__row grid gap-x-12 gap-y-3 border-b border-b-(color:--tq-line-light) py-7 min-[64rem]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[64rem]:py-9">
+          <h2 class="tq-h3 tq-spec__heading">{keepShortWords(section.heading)}</h2>
+          <p class="tq-spec__body m-0 max-w-[40rem] text-[1.0625rem] text-pretty">{keepShortWords(section.body)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Serwis, klimatyzacja i opony",
+    "description": "Wymiana oleju i filtrów od 249 zł, serwis klimatyzacji od 290 zł, opony sezonowe i akumulator. Torque Serwis w Łodzi."
+  },
+  "label": "Serwis i klimatyzacja",
+  "heroImage": {
+    "src": "/images/demo/service-aircon.webp",
+    "alt": "Manometry klimatyzacji podłączone do auta",
+    "note": "Olej od 249 zł"
+  },
+  "tagline": "Usługi, serwis i klimatyzacja",
+  "title": "Obsługa okresowa w jednej wizycie.",
+  "lead": "Olej, filtry, klimatyzacja, opony i akumulator. Zaplanowana praca, która trzyma auto poza kolejką awarii.",
+  "sections": [
+    {
+      "heading": "Olej i filtry",
+      "body": "Wymieniamy olej i filtry zgodnie z interwałem producenta i sprawdzamy płyny. Stary filtr możesz odebrać, jeśli chcesz go zobaczyć."
+    },
+    {
+      "heading": "Klimatyzacja",
+      "body": "Odzyskujemy i uzupełniamy czynnik, szukamy nieszczelności i wymieniamy filtr kabinowy. Niski poziom czynnika to zwykle nieszczelność, dlatego najpierw ją znajdujemy."
+    },
+    {
+      "heading": "Opony i akumulator",
+      "body": "Sezonowa wymiana opon z wyważaniem i kontrolą ciśnienia. Test akumulatora i jego wymiana, z oczyszczonymi klemami."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "Co obejmuje wizyta",
+    "columns": { "item": "Zakres", "time": "Czas", "price": "Od" },
+    "items": [
+      { "name": "Wymiana oleju i filtrów", "time": "45 min", "priceFrom": "249 zł" },
+      { "name": "Serwis klimatyzacji i kontrola szczelności", "time": "1 godz.", "priceFrom": "290 zł" },
+      { "name": "Wymiana filtra kabinowego", "time": "20 min", "priceFrom": "90 zł" },
+      { "name": "Sezonowa wymiana opon z wyważaniem", "time": "1 godz.", "priceFrom": "120 zł" },
+      { "name": "Test i wymiana akumulatora", "time": "20 min", "priceFrom": "50 zł" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/service-oil.webp", "alt": "Wymiana oleju: butelka i filtr przy samochodzie" },
+      { "src": "/images/demo/bay-tyres.webp", "alt": "Strefa opon i kół z oponami zimowymi na regałach" }
+    ],
+    "faqTitle": "Pytania o serwis",
+    "faq": [
+      {
+        "question": "Jak często wymieniać olej?",
+        "answer": "Zależy od silnika i rodzaju oleju. Trzymamy się interwału z książki serwisowej i wpisujemy termin kolejnej wymiany na fakturze."
+      },
+      {
+        "question": "Czy klimatyzację trzeba serwisować co roku?",
+        "answer": "Nie zawsze, ale coroczna kontrola jest tania. Dolewanie czynnika do nieszczelnego układu bez znalezienia nieszczelności to wyrzucone pieniądze."
+      },
+      {
+        "question": "Czy możecie przechować opony na sezon?",
+        "answer": "Przechowanie opon jest dostępne na życzenie. Cenę potwierdzamy przy zapisie."
+      }
+    ]
+  }
+}

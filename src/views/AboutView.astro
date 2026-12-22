@@ -1,0 +1,26 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/torque/PageHeader.astro';
+import SpecRows from '@components/torque/SpecRows.astro';
+import RulesBand from '@components/torque/RulesBand.astro';
+import WorkshopGallery from '@components/torque/WorkshopGallery.astro';
+import ContactBlock from '@components/torque/ContactBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { aboutPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
+  <PageHeader
+    title={aboutPage.title}
+    pageLabel={aboutPage.label}
+    lead={aboutPage.lead}
+    action={aboutPage.cta}
+    image={aboutPage.heroImage?.src ? { src: aboutPage.heroImage.src, alt: aboutPage.heroImage.alt } : undefined}
+  />
+  <SpecRows sections={aboutPage.sections} />
+  <WorkshopGallery />
+  <RulesBand />
+  <ContactBlock />
+</Layout>

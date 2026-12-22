@@ -1,0 +1,18 @@
+{
+  "title": "Od pierwszej rozmowy do gotowego auta.",
+  "description": "Trzy kroki, jedna pisemna wycena i żadnych niespodzianek na fakturze.",
+  "steps": [
+    {
+      "title": "Zarezerwuj termin",
+      "description": "Opisz objawy telefonicznie albo w formularzu. Potwierdzamy godzinę tego samego dnia."
+    },
+    {
+      "title": "Diagnoza i wycena",
+      "description": "Znajdujemy usterkę i spisujemy wycenę. Ty decydujesz, czy ją zatwierdzasz."
+    },
+    {
+      "title": "Naprawa i odbiór",
+      "description": "Naprawiamy to, co zostało zatwierdzone, pokazujemy stare części i tłumaczymy gwarancję."
+    }
+  ]
+}

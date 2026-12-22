@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Contact Torque Garage in Łódź: booking and opening hours",
+    "description": "Book a repair slot, ask for a price or call us. We are open Monday to Saturday in Łódź, and we reply within one working day with a time and an estimate."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "src": "/images/demo/bay-diagnostics.webp",
+    "alt": "Torque Garage team next to a car in the workshop"
+  },
+  "contactCard": {
+    "title": "Call or write",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Tell us what the car does.",
+  "lead": "Describe the symptoms or pick a service. We reply within one working day with a time and an estimate.",
+  "sections": [
+    {
+      "heading": "Before you come",
+      "body": "Tell us the make, model and year, and when the problem started. A photo or a short video of a noise helps us a lot."
+    },
+    {
+      "heading": "What happens next",
+      "body": "We confirm the slot by phone. The diagnosis takes about a day, and you get a written estimate before we do anything beyond it."
+    }
+  ]
+}

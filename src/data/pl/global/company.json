@@ -1,0 +1,20 @@
+{
+  "fullName": "Torque Serwis sp. z o.o.",
+  "name": "Torque Serwis",
+  "branding": {
+    "icon": "leaf",
+    "font": "Oswald",
+    "tagline": "Mechanika i diagnostyka w Łodzi",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Mechanika samochodowa i diagnostyka komputerowa w Łodzi.",
+  "email": "kontakt@torque-serwis.pl",
+  "phone": "+48 42 633 18 40",
+  "address": "ul. Zachodnia 81",
+  "zipCode": "90-402",
+  "city": "Łódź",
+  "hours": "Pon. do pt. 8:00 do 18:00, sob. 9:00 do 14:00.",
+  "socials": {}
+}

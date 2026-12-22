@@ -1,0 +1,22 @@
+---
+// Logo: sześciokąt nakrętki z kreską momentu i napis TORQUE. Kolor napisu dziedziczy po tle.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+// The subline follows the translated company name, so English pages do not show the Polish word.
+const sub = getContent(getLocale(Astro)).company.name.replace(/^Torque\s*/i, '');
+---
+
+<span class:list={['tq-wordmark', className]}>
+  <svg class="tq-wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25Z" fill="none" stroke="currentColor" stroke-width="2.25" />
+    <circle cx="16" cy="16" r="5.25" fill="none" stroke="var(--tq-red)" stroke-width="2.25" />
+    <path d="M16 16 20.5 11.5" stroke="var(--tq-red)" stroke-width="2.25" stroke-linecap="square" />
+  </svg>
+  <span class="tq-wordmark__text">Torque</span>
+  {sub && <span class="tq-wordmark__sub">{sub}</span>}
+</span>

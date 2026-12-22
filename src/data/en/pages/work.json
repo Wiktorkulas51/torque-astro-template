@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Recent car repairs in Łódź, with the price we quoted",
+    "description": "Four recent repairs from our Łódź workshop. Each one shows the problem, the cost we quoted and the time the work took, from start to handover."
+  },
+  "label": "Repairs",
+  "heroImage": {
+    "src": "/images/demo/bay-parts.webp",
+    "alt": "Finished repair in the Torque Garage workshop"
+  },
+  "tagline": "Repairs",
+  "title": "Four repairs, with the price we quoted.",
+  "lead": "Recent jobs from our workshop, with the cost and time we agreed before the work.",
+  "sections": [
+    {
+      "heading": "VW Golf VII, brakes",
+      "body": "Problem: a squeal when braking from low speed. Diagnosis: pads worn to the indicator and a scored front disc. Cost: 320 PLN for the front axle. Time: 2 hours, the same day.",
+      "image": { "src": "/images/demo/service-brakes.webp", "alt": "Front brake pads and a scored disc on a workshop table" }
+    },
+    {
+      "heading": "Skoda Octavia III, timing belt",
+      "body": "Problem: the belt was due by mileage, not broken yet. Work: belt, rollers and water pump. Cost: 1,650 PLN, labour and parts quoted in writing. Time: one working day.",
+      "image": { "src": "/images/demo/service-timing.webp", "alt": "Timing belt, rollers and water pump laid out on a workshop table" }
+    },
+    {
+      "heading": "Opel Corsa D, air conditioning",
+      "body": "Problem: weak cooling in summer. Diagnosis: a leak at the condenser connection. Cost: 290 PLN for the service and leak check, with the repaired part quoted separately. Time: 1 hour.",
+      "image": { "src": "/images/demo/service-aircon.webp", "alt": "Air conditioning gauges connected to the service ports of a car" }
+    },
+    {
+      "heading": "Toyota Yaris, warning light",
+      "body": "Problem: a warning light came on and went off again. Diagnosis: a sensor fault stored in memory, confirmed on a test drive. Cost: 120 PLN for the diagnosis, no repair needed that day. Time: 1 hour.",
+      "image": { "src": "/images/demo/service-diagnostics.webp", "alt": "Diagnostic tablet connected to the OBD port of a car" }
+    }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  }
+}

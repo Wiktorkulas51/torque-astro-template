@@ -1,0 +1,24 @@
+{
+  "title": "What drivers say.",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 128 reviews"
+  },
+  "items": [
+    {
+      "quote": "They gave me the price before the work started. Same amount on the invoice.",
+      "author": "M.K.",
+      "role": "VW Golf VII, brakes"
+    },
+    {
+      "quote": "Diagnosis in an hour and the result on paper. No beating around the bush.",
+      "author": "T.W.",
+      "role": "Skoda Octavia III, diagnostics"
+    },
+    {
+      "quote": "Air conditioning recharged and the leak found. I will come back for the service.",
+      "author": "A.D.",
+      "role": "Opel Corsa D, air conditioning"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+---
+// Stopka na najciemniejszym grafitcie: kolumny linków i dane kontaktowe. Bez wielkiego wordmarku na dole,
+// bo powtarzał się w Ridge, Nomad i Lane; znakiem strony zostaje pionowy wordmark w hero.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import Wordmark from './Wordmark.astro';
+
+const locale = getLocale(Astro);
+const { footer, company } = getContent(locale);
+const year = new Date().getFullYear();
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const linkColumns = footer.columns.filter((column) => column.links.length > 0).slice(0, 2);
+---
+
+<footer class="tq-footer">
+  <div class="tq-wrap">
+    <div class="tq-footer__grid">
+      <div class="tq-footer__brand">
+        <Wordmark />
+        <p>{footer.about}</p>
+      </div>
+      {linkColumns.map((column) => (
+        <nav aria-label={column.title}>
+          <p class="tq-footer__title">{column.title}</p>
+          <ul class="tq-footer__list">
+            {column.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <div class="tq-footer__contact">
+        <p class="tq-footer__title">{footer.contactTitle}</p>
+        <ul class="tq-footer__list">
+          <li><a href={phoneHref}><strong class="tq-num">{company.phone}</strong></a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li>{company.address}, {company.zipCode} {company.city}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tq-wrap">
+    <div class="tq-footer__base">
+      <span>© {year} {company.name}. {footer.copyrightText}</span>
+      <ul aria-label={footer.aria.legalDocs}>
+        {footer.legal.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+      <span class="tq-footer__credit">{footer.attribution.prefix} <a href={footer.attribution.href} rel="noopener">{footer.attribution.linkLabel}</a></span>
+    </div>
+  </div>
+
+</footer>

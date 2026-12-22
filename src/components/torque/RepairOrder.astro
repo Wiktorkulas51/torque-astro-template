@@ -1,0 +1,151 @@
+---
+// Wyróżnik szablonu: zaznaczone pozycje składają kartę zlecenia w stylu wydruku z kwotą orientacyjną.
+// Karta działa bez przeładowania, a przycisk przenosi wybór do formularza kontaktu w parametrze adresu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import TorqueIcon from './TorqueIcon.astro';
+import Wordmark from './Wordmark.astro';
+import { keepShortWords } from '@utils/typography';
+import { formatPrice } from '@utils/price';
+
+const locale = getLocale(Astro);
+const { home, company } = getContent(locale);
+const t = useTranslations(locale);
+const order = home.repairOrder;
+// Dwie pozycje zaznaczone od startu, żeby karta od razu pokazywała, jak działa.
+const preselected = new Set(['oil', 'diagnostics']);
+const pad = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="tq-band tq-band--dark tq-order" id="repair-order" data-tq-order data-locale={locale}>
+  <div class="tq-wrap">
+    <header class="tq-head">
+      <h2 class="tq-h2">{keepShortWords(order.title)}</h2>
+      <div class="tq-head__aside">
+        <p class="tq-lead">{keepShortWords(order.intro)}</p>
+      </div>
+    </header>
+
+    <div class="tq-order__grid">
+      <fieldset class="tq-order__list">
+        <legend class="tq-order__legend">{order.listTitle}</legend>
+        {order.items.map((item, index) => (
+          <label class="tq-order__item">
+            <input
+              type="checkbox"
+              name="repair-item"
+              value={item.id}
+              data-name={item.name}
+              data-price={item.price}
+              data-no={pad(index)}
+              checked={preselected.has(item.id)}
+            />
+            <span class="tq-order__box" aria-hidden="true">
+              <TorqueIcon name="plus" size={16} class="tq-order__plus" />
+              <TorqueIcon name="check" size={16} class="tq-order__check" />
+            </span>
+            <span class="tq-order__no tq-num">{pad(index)}</span>
+            <span class="tq-order__name">
+              {item.name}
+              <span class="tq-order__time">{item.duration}</span>
+            </span>
+            <span class="tq-order__price tq-num">{t('torque.from')} {formatPrice(item.price, locale)}</span>
+          </label>
+        ))}
+        <a class="tq-order__bar" href="#tq-ticket" aria-hidden="true" tabindex="-1">
+          <span>{order.totalLabel}</span>
+          <strong class="tq-num" data-tq-total>0</strong>
+          <TorqueIcon name="arrow-right" size={18} />
+        </a>
+      </fieldset>
+
+      <div class="tq-order__aside">
+        <article class="tq-ticket" id="tq-ticket" aria-live="polite">
+          <header class="tq-ticket__head">
+            <Wordmark class="tq-ticket__logo" />
+            <div class="tq-ticket__meta">
+              <p class="tq-ticket__title">{order.cardTitle}</p>
+              <p class="tq-num">{order.orderLabel} 0428</p>
+              <p class="tq-num">{order.dateLabel} <span data-tq-date></span></p>
+            </div>
+          </header>
+
+          <ol class="tq-ticket__lines" data-tq-lines></ol>
+          <p class="tq-ticket__empty" data-tq-empty hidden>{order.emptyText}</p>
+
+          <div class="tq-ticket__total">
+            <span>{order.totalLabel}</span>
+            <strong class="tq-num" data-tq-total>0</strong>
+          </div>
+          <p class="tq-ticket__note">{order.disclaimer}</p>
+
+          <a class="tq-btn tq-btn--block" href={order.cta.href} data-tq-book data-base-href={order.cta.href}>
+            {order.cta.label}
+            <span class="tq-btn__icon"><TorqueIcon name="calendar" size={18} /></span>
+          </a>
+          <p class="tq-ticket__foot">{company.name}, {company.address}, {company.city}</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { formatPrice } from '@utils/price';
+
+  function initRepairOrder() {
+    document.querySelectorAll<HTMLElement>('[data-tq-order]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const locale = root.dataset.locale === 'pl' ? 'pl-PL' : 'en-GB';
+      const money = { format: (value: number) => formatPrice(value, locale) };
+      const inputs = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="repair-item"]'));
+      const lines = root.querySelector<HTMLOListElement>('[data-tq-lines]');
+      const empty = root.querySelector<HTMLElement>('[data-tq-empty]');
+      const totals = root.querySelectorAll<HTMLElement>('[data-tq-total]');
+      const book = root.querySelector<HTMLAnchorElement>('[data-tq-book]');
+      const date = root.querySelector<HTMLElement>('[data-tq-date]');
+      if (date) date.textContent = new Date().toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+      const render = () => {
+        const chosen = inputs.filter((input) => input.checked);
+        if (lines) {
+          lines.replaceChildren(
+            ...chosen.map((input) => {
+              const li = document.createElement('li');
+              li.className = 'tq-ticket__line';
+              const no = document.createElement('span');
+              no.className = 'tq-ticket__no';
+              no.textContent = input.dataset.no ?? '';
+              const name = document.createElement('span');
+              name.className = 'tq-ticket__name';
+              name.textContent = input.dataset.name ?? '';
+              const price = document.createElement('span');
+              price.className = 'tq-ticket__price';
+              price.textContent = money.format(Number(input.dataset.price));
+              li.append(no, name, price);
+              return li;
+            }),
+          );
+        }
+        if (empty) empty.hidden = chosen.length > 0;
+        const sum = chosen.reduce((acc, input) => acc + Number(input.dataset.price), 0);
+        totals.forEach((total) => (total.textContent = money.format(sum)));
+        if (book) {
+          const base = book.dataset.baseHref ?? book.getAttribute('href') ?? '';
+          const ids = chosen.map((input) => input.value).join(',');
+          book.href = ids ? `${base}?services=${encodeURIComponent(ids)}` : base;
+          book.toggleAttribute('aria-disabled', chosen.length === 0);
+        }
+      };
+
+      inputs.forEach((input) => input.addEventListener('change', render));
+      render();
+    });
+  }
+
+  initRepairOrder();
+  document.addEventListener('astro:after-swap', initRepairOrder);
+</script>

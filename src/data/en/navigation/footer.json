@@ -1,0 +1,61 @@
+{
+  "about": "Torque Garage is a car workshop in Łódź. Mechanics, computer diagnostics and a written estimate before any repair.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        { "label": "Computer diagnostics", "href": "/services/diagnostics/" },
+        { "label": "Brakes and mechanics", "href": "/services/brakes-and-mechanics/" },
+        { "label": "Servicing and air conditioning", "href": "/services/servicing-and-air-con/" }
+      ]
+    },
+    {
+      "title": "Workshop",
+      "links": [
+        { "label": "About us", "href": "/about/" },
+        { "label": "Repairs", "href": "/repairs/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Service reminders",
+    "description": "One email before your next service or tyre change. A few messages a year, no spam.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Next free slot: Thursday",
+    "title": "Ask about a diagnosis",
+    "description": "Describe what the car does. We tell you the price of the diagnosis before we start.",
+    "ctaLabel": "Reserve a slot",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/bay-diagnostics.webp",
+    "imageAlt": "Mechanic performing computer diagnostics beside a car with its bonnet open"
+  }
+}

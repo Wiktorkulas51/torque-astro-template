@@ -1,0 +1,61 @@
+{
+  "about": "Torque Serwis to warsztat w Łodzi. Mechanika, diagnostyka komputerowa i pisemna wycena przed każdą naprawą.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Zbudowane przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        { "label": "Diagnostyka komputerowa", "href": "/services/diagnostics/" },
+        { "label": "Hamulce i mechanika", "href": "/services/brakes-and-mechanics/" },
+        { "label": "Serwis i klimatyzacja", "href": "/services/servicing-and-air-con/" }
+      ]
+    },
+    {
+      "title": "Warsztat",
+      "links": [
+        { "label": "O warsztacie", "href": "/about/" },
+        { "label": "Realizacje", "href": "/repairs/" },
+        { "label": "Kontakt", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+        { "label": "Regulamin", "href": "/terms/" },
+        { "label": "Polityka cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+    { "label": "Regulamin", "href": "/terms/" },
+    { "label": "Polityka cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Przypomnienia o przeglądzie",
+    "description": "Jeden e-mail przed przeglądem albo wymianą opon. Kilka wiadomości w roku, bez spamu.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Zgadzam się na politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Najbliższy wolny termin: czwartek",
+    "title": "Zapytaj o diagnozę",
+    "description": "Opisz, co robi auto. Podamy cenę diagnozy, zanim zaczniemy.",
+    "ctaLabel": "Zarezerwuj termin",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/bay-diagnostics.webp",
+    "imageAlt": "Mechanik wykonujący diagnostykę komputerową obok samochodu z otwartą maską"
+  }
+}

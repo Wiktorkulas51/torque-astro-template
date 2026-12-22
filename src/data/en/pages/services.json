@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Car service prices in Łódź, from oil change to timing belt",
+    "description": "Oil change, brakes, timing belt, air conditioning, diagnostics, suspension, tyres and battery. Indicative gross prices in Łódź, labour included."
+  },
+  "label": "Services",
+  "heroImage": {
+    "src": "/images/demo/bay-lift.webp",
+    "alt": "Car on a lift in a clean Torque Garage workshop bay"
+  },
+  "tagline": "Services and prices",
+  "title": "Services and starting prices.",
+  "lead": "Pick the service your car needs. Every price is indicative and gross, labour included. Parts are quoted before the repair.",
+  "sections": [
+    {
+      "heading": "Computer diagnostics",
+      "body": "Fault codes, live data and a written result, from 120 PLN. The first step for any warning light or unclear fault."
+    },
+    {
+      "heading": "Brakes and mechanics",
+      "body": "Brake pads and discs from 320 PLN per axle, timing belts from 1,400 PLN and suspension from 350 PLN."
+    },
+    {
+      "heading": "Servicing and air conditioning",
+      "body": "Oil and filters from 249 PLN, air conditioning from 290 PLN, seasonal tyres from 120 PLN and batteries from 50 PLN."
+    }
+  ],
+  "cta": {
+    "label": "Reserve a slot",
+    "href": "/contact/"
+  }
+}

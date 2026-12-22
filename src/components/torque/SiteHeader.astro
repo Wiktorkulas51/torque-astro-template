@@ -1,0 +1,217 @@
+---
+// Nagłówek warsztatu: listwa statusu (godziny i najbliższy termin), pod nią ciemny pasek z zakładkami.
+// Przyklejony jest tylko pasek zakładek, listwa statusu odjeżdża przy przewijaniu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { localizeHref } from '@/i18n/routes';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import TorqueIcon from './TorqueIcon.astro';
+import Wordmark from './Wordmark.astro';
+
+const locale = getLocale(Astro);
+const { header, company, home } = getContent(locale);
+const homeHref = localizeHref('/', locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+
+// Zakładka jest aktywna także na podstronach swojej gałęzi, np. Usługi na stronie usługi.
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const isActive = (href: string) => {
+  if (href === homeHref) return pathname === homeHref;
+  return pathname.startsWith(href);
+};
+const items = header.items.map((item) => ({ ...item, active: isActive(item.href) }));
+---
+
+<header class="tq-header" data-tq-header>
+  <div class="tq-status">
+    <div class="tq-wrap tq-status__inner">
+      <p class="tq-status__item">
+        <TorqueIcon name="clock" size={16} />
+        <span>{home.statusBar.open}</span>
+      </p>
+      <p class="tq-status__item tq-status__item--slot">
+        <TorqueIcon name="calendar" size={16} />
+        <span>{home.statusBar.nextSlotLabel}: <strong>{home.statusBar.nextSlot}</strong></span>
+      </p>
+      <a class="tq-status__phone" href={phoneHref}>
+        <TorqueIcon name="phone" size={16} />
+        <span class="tq-num">{company.phone}</span>
+      </a>
+      <div class="tq-status__lang">
+        <LanguageSwitcher tone="dark" />
+      </div>
+    </div>
+  </div>
+
+  <div class="tq-bar" data-tq-bar>
+    <div class="tq-wrap tq-bar__inner">
+      <a class="tq-bar__logo" href={homeHref} aria-label={company.name}>
+        <Wordmark />
+      </a>
+
+      <nav class="tq-tabs" aria-label={header.aria.navMain} data-tq-tabs>
+        <span class="tq-tabs__marker" aria-hidden="true" data-tq-marker></span>
+        {items.map((item) => (
+          <a
+            class:list={['tq-tabs__link', item.active && 'is-active']}
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            data-tq-tab
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="tq-bar__actions">
+        <a class="tq-bar__call" href={phoneHref} aria-label={company.phone}>
+          <TorqueIcon name="phone" size={20} />
+        </a>
+        <a class="tq-btn tq-bar__cta" href={header.cta.href}>
+          {header.cta.label}
+          <span class="tq-btn__icon"><TorqueIcon name="arrow-right" size={18} /></span>
+        </a>
+        <button
+          type="button"
+          class="tq-bar__menu"
+          aria-expanded="false"
+          aria-controls="tq-menu"
+          aria-label={header.aria.menuOpen}
+          data-label-open={header.aria.menuOpen}
+          data-label-close={header.aria.menuClose}
+          data-tq-menu-toggle
+        >
+          <span class="tq-bar__menu-open"><TorqueIcon name="menu" size={22} /></span>
+          <span class="tq-bar__menu-close"><TorqueIcon name="close" size={22} /></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tq-menu" id="tq-menu" aria-label={header.aria.drawer} data-tq-menu hidden>
+    <div class="tq-wrap tq-menu__inner">
+      <nav class="tq-menu__nav" aria-label={header.aria.navMain}>
+        {items.map((item) => (
+          <div class="tq-menu__group">
+            <a class:list={['tq-menu__link', item.active && 'is-active']} href={item.href} aria-current={item.active ? 'page' : undefined}>
+              <span>{item.label}</span>
+              <TorqueIcon name="arrow-right" size={22} />
+            </a>
+            {item.children && item.children.length > 0 && (
+              <ul class="tq-menu__sub">
+                {item.children.map((child) => (
+                  <li><a href={child.href}>{child.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </nav>
+      <div class="tq-menu__card">
+        <p class="tq-menu__status">
+          <TorqueIcon name="clock" size={18} />
+          <span>{home.statusBar.open}</span>
+        </p>
+        <p class="tq-menu__status">
+          <TorqueIcon name="calendar" size={18} />
+          <span>{home.statusBar.nextSlotLabel}: <strong>{home.statusBar.nextSlot}</strong></span>
+        </p>
+        <a class="tq-menu__phone tq-num" href={phoneHref}>{company.phone}</a>
+        <a class="tq-btn tq-btn--block" href={header.cta.href}>
+          {header.cta.label}
+          <span class="tq-btn__icon"><TorqueIcon name="arrow-right" size={18} /></span>
+        </a>
+        <div class="tq-menu__lang">
+          <LanguageSwitcher tone="dark" idSuffix="menu" />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Magic line pod zakładkami i menu mobilne. Po podmianie strony w Astro listenery wracają.
+  function initHeader() {
+    const header = document.querySelector<HTMLElement>('[data-tq-header]');
+    if (!header || header.dataset.ready) return;
+    header.dataset.ready = 'true';
+
+    const tabs = header.querySelector<HTMLElement>('[data-tq-tabs]');
+    const marker = header.querySelector<HTMLElement>('[data-tq-marker]');
+    const links = Array.from(header.querySelectorAll<HTMLElement>('[data-tq-tab]'));
+    const active = links.find((link) => link.classList.contains('is-active'));
+
+    const moveTo = (target: HTMLElement | undefined) => {
+      if (!tabs || !marker) return;
+      if (!target) {
+        marker.style.opacity = '0';
+        return;
+      }
+      marker.style.opacity = '1';
+      marker.style.width = `${target.offsetWidth}px`;
+      marker.style.transform = `translateX(${target.offsetLeft}px)`;
+    };
+
+    if (marker) {
+      marker.classList.add('no-transition');
+      moveTo(active);
+      requestAnimationFrame(() => marker.classList.remove('no-transition'));
+    }
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', () => moveTo(link));
+      link.addEventListener('focus', () => moveTo(link));
+    });
+    tabs?.addEventListener('mouseleave', () => moveTo(active));
+    tabs?.addEventListener('focusout', (event) => {
+      if (!tabs.contains(event.relatedTarget as Node)) moveTo(active);
+    });
+    window.addEventListener('resize', () => moveTo(active));
+    document.fonts?.ready.then(() => moveTo(active));
+
+    // Cień paska pojawia się dopiero, gdy pasek przykleja się do góry.
+    const bar = header.querySelector<HTMLElement>('[data-tq-bar]');
+    if (bar) {
+      const sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      bar.before(sentinel);
+      new IntersectionObserver(([entry]) => bar.classList.toggle('is-stuck', !entry.isIntersecting)).observe(sentinel);
+    }
+
+    const toggle = header.querySelector<HTMLButtonElement>('[data-tq-menu-toggle]');
+    const menu = header.querySelector<HTMLElement>('[data-tq-menu]');
+    if (!toggle || !menu) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+      header.classList.toggle('is-menu-open', open);
+      document.documentElement.classList.toggle('tq-lock', open);
+      // Płynne przewijanie zatrzymuje się, gdy menu jest otwarte, więc dowiaduje się o tym zdarzeniem.
+      document.dispatchEvent(new CustomEvent('drawer:toggle', { detail: open }));
+      if (open) {
+        // Menu zaczyna się pod paskiem, także gdy listwa statusu jest jeszcze widoczna.
+        const barBottom = bar?.getBoundingClientRect().bottom ?? 72;
+        menu.style.setProperty('--tq-menu-top', `${Math.max(0, barBottom)}px`);
+        menu.hidden = false;
+        requestAnimationFrame(() => menu.classList.add('is-open'));
+      } else {
+        menu.classList.remove('is-open');
+        menu.hidden = true;
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 72rem)').addEventListener('change', (query) => {
+      if (query.matches) setOpen(false);
+    });
+  }
+
+  initHeader();
+  document.addEventListener('astro:after-swap', initHeader);
+</script>

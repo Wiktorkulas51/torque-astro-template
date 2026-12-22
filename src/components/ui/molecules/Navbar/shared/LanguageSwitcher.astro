@@ -1,0 +1,206 @@
+---
+// Why: lista języków i adresy biorą się z konfiguracji, więc kolejny język pojawia się tu sam.
+// Jeden wzorzec (przycisk + lista z nazwami) działa tak samo dla dwóch i dla wielu języków.
+// Przełącznik prowadzi do tej samej strony w innym języku, a nie na stronę główną.
+import { getContent } from "@data";
+import { getLocale, localeMeta, locales } from "@/i18n/config";
+import { currentRoute, routePath } from "@/i18n/routes";
+
+interface Props {
+	/** light: pigułka nawigacji. dark: ciemne menu mobilne. */
+	tone?: "light" | "dark";
+	/** Dodatkowy człon id listy, gdy na stronie jest kilka przełączników o tej samej tonacji. */
+	idSuffix?: string;
+}
+
+const { tone = "light", idSuffix } = Astro.props;
+const locale = getLocale(Astro);
+const { header } = getContent(locale);
+const route = currentRoute(Astro.url);
+const options = locales.map((code) => ({
+	code,
+	...localeMeta[code],
+	href: routePath(route?.id ?? "home", code),
+	current: code === locale,
+}));
+const label = header.aria.language;
+// Na stronie są dwa przełączniki (pigułka i menu mobilne), więc id listy zależy od tonacji.
+const listId = `lang-menu-list-${tone}${idSuffix ? `-${idSuffix}` : ""}`;
+---
+
+{options.length > 1 && (
+	<div class:list={["lang-menu relative", tone === "dark" && "lang-menu--dark"]} data-lang-menu>
+		<button
+			type="button"
+			class="lang-menu__toggle inline-flex min-h-11 cursor-pointer items-center gap-1.5 border-0 bg-transparent py-0 pr-3 pl-3.5 tracking-[0.02em] rounded-(--ui-radius-full) text-(color:--lang-text)"
+			aria-expanded="false"
+			aria-controls={listId}
+			aria-label={`${label}: ${localeMeta[locale].label}`}
+			data-lang-toggle
+		>
+			<svg class="lang-menu__globe size-[1.125rem]" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+				<circle cx="10" cy="10" r="7.25" />
+				<path d="M2.75 10h14.5M10 2.75c2 2 3 4.4 3 7.25s-1 5.25-3 7.25c-2-2-3-4.4-3-7.25s1-5.25 3-7.25Z" />
+			</svg>
+			<span>{localeMeta[locale].short}</span>
+			<svg class="lang-menu__caret size-3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+		</button>
+		<ul class="lang-menu__list m-0 grid max-h-[min(22rem,60vh)] min-w-50 gap-0.5 overflow-y-auto p-1.5 list-none absolute top-[calc(100%+0.75rem)] right-0 z-10 border border-(color:--lang-panel-border) rounded-(--ui-radius-lg) bg-(color:--lang-panel) shadow-[0_1.5rem_3rem_-1rem_color-mix(in_oklab,var(--color-brand-dark)_35%,transparent)]" id={listId}>
+			{options.map((option) => (
+				<li>
+					<a
+						href={option.href}
+						hreflang={option.hreflang}
+						lang={option.hreflang}
+						class:list={["lang-menu__option grid grid-cols-[2.25rem_1fr_auto] items-center gap-2.5 py-2 pr-3 pl-2 rounded-(--ui-radius-md) text-(color:--lang-text-strong) text-[0.9375rem] font-medium no-underline", option.current && "is-current"]}
+						aria-current={option.current ? "true" : undefined}
+					>
+						<span class="lang-menu__code grid h-7 place-items-center rounded-(--ui-radius-sm) bg-(color:--lang-code) text-[0.75rem] font-bold tracking-[0.04em]">{option.short}</span>
+						<span class="lang-menu__name">{option.label}</span>
+						{option.current && (
+							<svg class="lang-menu__check size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>
+						)}
+					</a>
+				</li>
+			))}
+		</ul>
+	</div>
+)}
+
+<script>
+	// Delegacja na dokumencie, żeby menu działało po podmianie strony przez ClientRouter.
+	const setOpen = (menu: Element, open: boolean) => {
+		menu.classList.toggle("is-open", open);
+		menu.querySelector("[data-lang-toggle]")?.setAttribute("aria-expanded", String(open));
+	};
+
+	document.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement;
+		const toggle = target.closest("[data-lang-toggle]");
+		const menu = toggle?.closest("[data-lang-menu]");
+		const wasOpen = menu?.classList.contains("is-open") ?? false;
+		document.querySelectorAll("[data-lang-menu].is-open").forEach((open) => {
+			if (open === menu || !open.contains(target)) setOpen(open, false);
+		});
+		if (menu && !wasOpen) setOpen(menu, true);
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const open = document.querySelector("[data-lang-menu].is-open");
+		if (!open) return;
+		// Escape zamyka najpierw listę języków, a dopiero kolejny całe menu mobilne.
+		event.stopImmediatePropagation();
+		setOpen(open, false);
+		open.querySelector<HTMLElement>("[data-lang-toggle]")?.focus();
+	}, { capture: true });
+
+	document.addEventListener("focusout", (event) => {
+		const menu = (event.target as HTMLElement).closest("[data-lang-menu]");
+		const next = (event as FocusEvent).relatedTarget as Node | null;
+		if (menu && next && !menu.contains(next)) setOpen(menu, false);
+	});
+</script>
+
+<style is:global>
+	/* Kolory w zmiennych, żeby tonacja ciemna i stylizacja szablonu zmieniały tylko je. */
+	.lang-menu {
+		--lang-text: color-mix(in oklab, var(--color-brand-dark) 78%, transparent);
+		--lang-text-strong: var(--color-brand-dark);
+		--lang-hover: var(--color-brand-light);
+		--lang-panel: var(--color-surface);
+		--lang-panel-border: color-mix(in oklab, var(--color-brand-dark) 7%, transparent);
+		--lang-code: color-mix(in oklab, var(--color-brand-dark) 6%, transparent);
+		--lang-current-bg: var(--color-brand-primary);
+		--lang-current-text: var(--color-on-primary);
+	}
+	.lang-menu--dark {
+		--lang-text: var(--color-on-primary);
+		--lang-text-strong: var(--color-on-primary);
+		--lang-hover: color-mix(in oklab, var(--color-on-primary) 10%, transparent);
+		--lang-panel: color-mix(in oklab, var(--color-brand-dark) 88%, var(--color-on-primary));
+		--lang-panel-border: color-mix(in oklab, var(--color-on-primary) 12%, transparent);
+		--lang-code: color-mix(in oklab, var(--color-on-primary) 10%, transparent);
+		--lang-current-bg: var(--color-on-primary);
+		--lang-current-text: var(--color-brand-dark);
+	}
+	.lang-menu__toggle {
+		font: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		transition:
+			background-color 250ms ease,
+			color 200ms ease;
+	}
+	.lang-menu--dark .lang-menu__toggle {
+		background: color-mix(in oklab, var(--color-on-primary) 8%, transparent);
+	}
+	.lang-menu__toggle:hover,
+	.lang-menu.is-open .lang-menu__toggle {
+		background: var(--lang-hover);
+		color: var(--lang-text-strong);
+	}
+	.lang-menu__toggle:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+	.lang-menu__globe,
+	.lang-menu__caret,
+	.lang-menu__check {
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.lang-menu__caret {
+		stroke-width: 1.75;
+		transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.lang-menu.is-open .lang-menu__caret {
+		transform: rotate(180deg);
+	}
+	.lang-menu__list {
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-0.5rem);
+		transition:
+			opacity 220ms ease,
+			transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s linear 320ms;
+	}
+	.lang-menu.is-open .lang-menu__list {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition:
+			opacity 220ms ease,
+			transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+			visibility 0s;
+	}
+	.lang-menu__option {
+		transition: background-color 200ms ease;
+	}
+	.lang-menu__option:hover,
+	.lang-menu__option:focus-visible {
+		background: var(--lang-hover);
+		outline: none;
+	}
+	.lang-menu__option.is-current {
+		font-weight: 650;
+	}
+	.lang-menu__option.is-current .lang-menu__code {
+		background: var(--lang-current-bg);
+		color: var(--lang-current-text);
+	}
+	.lang-menu__check {
+		stroke-width: 2;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.lang-menu__list,
+		.lang-menu__caret,
+		.lang-menu__toggle {
+			transition: none;
+		}
+	}
+</style>

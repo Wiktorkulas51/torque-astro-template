@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Diagnostyka komputerowa",
+    "description": "Kody błędów, dane z czujników i wynik na piśmie w około godzinę, od 120 zł. Torque Serwis w Łodzi."
+  },
+  "label": "Diagnostyka",
+  "heroImage": {
+    "src": "/images/demo/service-diagnostics.webp",
+    "alt": "Mechanik podłącza tablet diagnostyczny do auta",
+    "note": "Od 120 zł, około godziny"
+  },
+  "tagline": "Usługi, diagnostyka",
+  "title": "Poznaj usterkę, zanim zapłacisz za naprawę.",
+  "lead": "Odczytujemy kody błędów, sprawdzamy dane z czujników i spisujemy wynik. Decydujesz o naprawie, mając fakty przed sobą.",
+  "sections": [
+    {
+      "heading": "Co sprawdzamy",
+      "body": "Kody błędów z każdego modułu, dane z czujników i jazdę próbną, gdy usterka pojawia się tylko w trasie."
+    },
+    {
+      "heading": "Co dostajesz",
+      "body": "Wynik na papierze: kody, prawdopodobne przyczyny i wycenę naprawy. Nic nie wymieniamy bez Twojej zgody."
+    },
+    {
+      "heading": "Gdy usterki nie znajdziemy",
+      "body": "Mówimy, co sprawdziliśmy i co zostało do sprawdzenia. Płacisz za czas diagnozy, a nie za zgadywanie."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj diagnozę",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "Co obejmuje diagnoza",
+    "time": "1 godz.",
+    "columns": { "item": "Zakres", "time": "Czas", "price": "Cena" },
+    "items": [
+      { "name": "Odczyt kodów błędów ze wszystkich modułów", "time": "20 min", "priceFrom": "120 zł" },
+      { "name": "Dane z czujników i ich kontrola", "time": "20 min", "priceFrom": "wliczone" },
+      { "name": "Jazda próbna, by odtworzyć usterkę", "time": "15 min", "priceFrom": "wliczone" },
+      { "name": "Wynik na piśmie z wyceną naprawy", "time": "5 min", "priceFrom": "wliczone" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/bay-diagnostics.webp", "alt": "Stanowisko diagnostyczne z monitorem i kablami" }
+    ],
+    "faqTitle": "Pytania o diagnostykę",
+    "faq": [
+      {
+        "question": "Czy płacę za diagnostykę, jeśli nie naprawię auta?",
+        "answer": "Tak, diagnoza jest płatna za czas, który poświęcamy. Cenę słyszysz przed rozpoczęciem i nie dopisujemy żadnej naprawy bez zgody."
+      },
+      {
+        "question": "Ile to trwa?",
+        "answer": "Większość diagnoz zajmuje około godziny. Usterki, które pojawiają się tylko w trasie, mogą wymagać drugiej wizyty, a o tym mówimy przed odebraniem auta."
+      },
+      {
+        "question": "Czy mogę przynieść własne kody albo wydruki?",
+        "answer": "Tak. Przynieś, co masz, a sprawdzimy to na aucie, zamiast ufać temu w ciemno."
+      }
+    ]
+  }
+}

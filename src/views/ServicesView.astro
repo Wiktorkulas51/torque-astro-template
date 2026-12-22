@@ -1,0 +1,22 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/torque/PageHeader.astro';
+import ServiceGroups from '@components/torque/ServiceGroups.astro';
+import RepairOrder from '@components/torque/RepairOrder.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { servicesPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
+  <PageHeader
+    title={servicesPage.title}
+    pageLabel={servicesPage.label}
+    lead={servicesPage.lead}
+    action={servicesPage.cta}
+    image={servicesPage.heroImage?.src ? { src: servicesPage.heroImage.src, alt: servicesPage.heroImage.alt } : undefined}
+  />
+  <ServiceGroups />
+  <RepairOrder />
+</Layout>

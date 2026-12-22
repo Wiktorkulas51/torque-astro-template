@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Wyślij zgłoszenie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy zgłoszenie",
+  "loadingMessage": "Chwilę poczekaj, formularz jest wysyłany.",
+  "successTitle": "Zgłoszenie wysłane",
+  "errorTitle": "Nie udało się wysłać zgłoszenia",
+  "resetLabel": "Wyślij kolejne zgłoszenie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Oddzwonimy albo napiszemy w ciągu jednego dnia roboczego, żeby potwierdzić godzinę.",
+  "errorMessage": "Coś poszło nie tak. Zadzwoń do nas albo spróbuj ponownie później.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, akceptujesz politykę prywatności.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zarezerwuj termin naprawy",
+  "intro": "Wybierz usługę i opisz objawy. Odpowiadamy w ciągu jednego dnia roboczego, podając termin i orientacyjną wycenę.",
+  "endpoint": "",
+  "demoMessage": "Dziękujemy za zgłoszenie. Formularz nie ma jeszcze podłączonego odbiorcy, więc nic nie zostało wysłane.",
+  "validation": {
+    "required": "Uzupełnij to pole.",
+    "email": "Wpisz poprawny adres e-mail.",
+    "invalid": "Sprawdź wartość w tym polu."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Usługa",
+    "placeholder": "Wybierz usługę",
+    "otherOption": "Coś innego"
+  },
+  "rodoConsent": "Wysyłając formularz, zgadzasz się na przetwarzanie danych w celu odpowiedzi na zgłoszenie i potwierdzasz, że znasz naszą",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Jan Kowalski",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "jan.kowalski@gmail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Co się dzieje z autem?",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Opisz objawy, na przykład hałas przy hamowaniu.",
+      "rows": 5
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "You know the price before we start.",
+  "description": "Mechanics and computer diagnostics in Łódź. Diagnosis within a day, a written estimate and parts you can inspect.",
+  "primaryCta": {
+    "label": "Build a repair order",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "See recent repairs",
+    "href": "/repairs/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average rating from 128 reviews"
+  },
+  "image": {
+    "alt": "Mechanic in a blue overall checking a car engine",
+    "placeholder": "Photo slot, 4:5. Mechanic at work in the workshop."
+  },
+  "imageNote": "Diagnosis in 1 day, price before repair"
+}

@@ -1,0 +1,253 @@
+{
+  "statusBar": {
+    "open": "Dziś otwarte do 18:00",
+    "nextSlotLabel": "Najbliższy wolny termin",
+    "nextSlot": "czwartek"
+  },
+  "hero": {
+    "wordmark": "TORQUE",
+    "title": "Mówimy cenę, zanim dotkniemy auta.",
+    "lead": "Mechanika i diagnostyka komputerowa w Łodzi. Diagnoza w jeden dzień, pisemna wycena i części do wglądu.",
+    "primaryCta": { "label": "Zrób zlecenie naprawy", "href": "/contact/" },
+    "secondaryCta": { "label": "Zobacz cennik", "href": "#price-list" },
+    "image": {
+      "src": "/images/demo/hero-mechanic.webp",
+      "alt": "Mechanik w niebieskim kombinezonie sprawdza silnik auta w warsztacie w Łodzi"
+    },
+    "chips": ["Diagnoza w 1 dzień", "Cena przed naprawą"],
+    "rating": { "score": "4,9", "count": "128 opinii w Google", "label": "średnia ocen kierowców" },
+    "orderNo": "Nr 0427"
+  },
+  "services": {
+    "title": "Usługi i ceny od",
+    "intro": "Wybierz, czego potrzebuje auto. Przy każdej pozycji widzisz czas i cenę od, zanim zadzwonisz.",
+    "note": "Ceny orientacyjne brutto, z robocizną. Części wyceniamy przed naprawą.",
+    "columns": { "service": "Usługa", "time": "Czas", "price": "Od" },
+    "items": [
+      {
+        "id": "oil",
+        "name": "Wymiana oleju i filtrów",
+        "description": "Olej i filtry, kontrola płynów.",
+        "duration": "45 min",
+        "priceFrom": "249 zł",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "brakes",
+        "name": "Klocki i tarcze",
+        "description": "Klocki, tarcze i kontrola płynu hamulcowego.",
+        "duration": "1,5 godz.",
+        "priceFrom": "320 zł za oś",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "timing",
+        "name": "Rozrząd",
+        "description": "Pasek, rolki i pompa wody w jednym zleceniu.",
+        "duration": "6 godz.",
+        "priceFrom": "1 400 zł",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "aircon",
+        "name": "Serwis klimatyzacji",
+        "description": "Czynnik, kontrola szczelności, filtr kabinowy.",
+        "duration": "1 godz.",
+        "priceFrom": "290 zł",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "diagnostics",
+        "name": "Diagnostyka komputerowa",
+        "description": "Kody błędów, dane z czujników, wynik na piśmie.",
+        "duration": "1 godz.",
+        "priceFrom": "120 zł",
+        "href": "/services/diagnostics/"
+      },
+      {
+        "id": "suspension",
+        "name": "Zawieszenie",
+        "description": "Tuleje, łączniki i kontrola geometrii.",
+        "duration": "2 godz.",
+        "priceFrom": "350 zł",
+        "href": "/services/brakes-and-mechanics/"
+      },
+      {
+        "id": "tyres",
+        "name": "Wymiana opon sezonowych",
+        "description": "Montaż, wyważanie i kontrola ciśnienia.",
+        "duration": "1 godz.",
+        "priceFrom": "120 zł",
+        "href": "/services/servicing-and-air-con/"
+      },
+      {
+        "id": "battery",
+        "name": "Wymiana akumulatora",
+        "description": "Test, wymiana i czyszczenie klem.",
+        "duration": "20 min",
+        "priceFrom": "50 zł",
+        "href": "/services/servicing-and-air-con/"
+      }
+    ]
+  },
+  "repairOrder": {
+    "title": "Złóż zlecenie naprawy",
+    "intro": "Zaznacz, czego potrzebuje auto. Zobaczysz orientacyjną sumę, zanim zadzwonisz.",
+    "listTitle": "Wybierz pozycje",
+    "cardTitle": "Zlecenie naprawy",
+    "orderLabel": "Nr zlecenia",
+    "dateLabel": "Data",
+    "emptyText": "Zaznacz co najmniej jedną pozycję, aby złożyć zlecenie.",
+    "totalLabel": "Kwota orientacyjna",
+    "disclaimer": "Kwota orientacyjna. Ostateczna cena po diagnozie, potwierdzona na piśmie.",
+    "cta": { "label": "Zarezerwuj termin", "href": "/contact/" },
+    "items": [
+      { "id": "oil", "name": "Wymiana oleju i filtrów", "price": 249, "duration": "45 min" },
+      { "id": "brakes", "name": "Klocki i tarcze, za oś", "price": 320, "duration": "1,5 godz." },
+      { "id": "timing", "name": "Rozrząd", "price": 1400, "duration": "6 godz." },
+      { "id": "aircon", "name": "Serwis klimatyzacji", "price": 290, "duration": "1 godz." },
+      { "id": "diagnostics", "name": "Diagnostyka komputerowa", "price": 120, "duration": "1 godz." },
+      { "id": "suspension", "name": "Zawieszenie", "price": 350, "duration": "2 godz." },
+      { "id": "tyres", "name": "Wymiana opon sezonowych", "price": 120, "duration": "1 godz." },
+      { "id": "battery", "name": "Wymiana akumulatora", "price": 50, "duration": "20 min" }
+    ]
+  },
+  "workshop": {
+    "title": "Zajrzyj do warsztatu",
+    "intro": "Cztery stanowiska, porządek i części na regałach, które możesz zobaczyć. Wejdź i rozejrzyj się, zanim zdecydujesz.",
+    "bays": [
+      {
+        "image": "/images/demo/bay-lift.webp",
+        "alt": "Samochód na podnośniku w czystym stanowisku warsztatu",
+        "name": "Podnośnik i mechanika",
+        "caption": "Dwukolumnowy podnośnik, na którym widać podwozie auta podczas naprawy."
+      },
+      {
+        "image": "/images/demo/bay-diagnostics.webp",
+        "alt": "Stanowisko diagnostyczne z monitorem i kablami",
+        "name": "Diagnostyka",
+        "caption": "Monitor z wykresami i tablet diagnostyczny podłączony do auta."
+      },
+      {
+        "image": "/images/demo/bay-tyres.webp",
+        "alt": "Strefa opon i kół z oponami zimowymi na regałach",
+        "name": "Opony i geometria",
+        "caption": "Regały z zimowymi oponami i wyważarka do kół."
+      },
+      {
+        "image": "/images/demo/bay-parts.webp",
+        "alt": "Regały z częściami w opisanych pudełkach",
+        "name": "Regał części",
+        "caption": "Części w opisanych pudełkach, które możesz obejrzeć przed montażem."
+      }
+    ]
+  },
+  "rules": {
+    "title": "Cztery zasady, których pilnujemy",
+    "items": [
+      { "title": "Cena przed naprawą", "text": "Dzwonimy, zanim zrobimy cokolwiek ponad zlecenie." },
+      { "title": "Części do wglądu", "text": "Stare części pokazujemy i oddajemy na życzenie." },
+      { "title": "Gwarancja 12 miesięcy", "text": "Każda naprawa, którą wykonamy, ma 12 miesięcy gwarancji na robociznę." },
+      { "title": "Zdjęcia usterki SMS-em", "text": "Wysyłamy zdjęcia tego, co znaleźliśmy, zanim poprosimy o zgodę na jakąkolwiek pracę." }
+    ]
+  },
+  "brands": {
+    "title": "Marki, które serwisujemy na co dzień",
+    "intro": "Większość aut na naszych podnośnikach to te marki. Jeśli Twojej nie ma na liście, zapytaj mimo to.",
+    "items": ["Skoda", "Volkswagen", "Toyota", "Opel", "Ford", "Renault", "Hyundai", "Kia", "Audi", "Peugeot", "Fiat", "Dacia"]
+  },
+  "faq": {
+    "title": "Pytania przed wizytą",
+    "items": [
+      {
+        "question": "Trzeba się umówić, czy mogę po prostu przyjechać?",
+        "answer": "Lepiej się umówić, bo wtedy stanowisko i części czekają na auto. Codziennie trzymamy jeden wolny termin dla aut, które nie mogą czekać, więc zadzwoń, a powiemy, kiedy przyjechać."
+      },
+      {
+        "question": "Czy zrobicie coś więcej bez pytania?",
+        "answer": "Nigdy. Jeśli znajdziemy coś jeszcze, wysyłamy SMS ze zdjęciami i ceną, a potem czekamy na Twoją decyzję."
+      },
+      {
+        "question": "Mogę przywieźć własne części?",
+        "answer": "Tak, zamontujemy je. Gwarancja 12 miesięcy obejmuje wtedy naszą robociznę, a za samą część odpowiada jej sprzedawca."
+      },
+      {
+        "question": "Jak długo auto zostanie w serwisie?",
+        "answer": "Większość prac z cennika robimy tego samego dnia. Przewidywaną godzinę odbioru podajemy razem z wyceną i dzwonimy, jeśli coś się zmieni."
+      },
+      {
+        "question": "Jak mogę zapłacić?",
+        "answer": "Kartą, przelewem albo gotówką przy odbiorze auta. Firmy dostają fakturę z dołączonym zleceniem naprawy."
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Co mówią kierowcy",
+    "score": "4,9",
+    "count": "128 opinii",
+    "photo": { "src": "/images/demo/reviews-customer.webp", "alt": "Mechanicy Torque omawiają naprawę z klientką przy jej aucie" },
+    "items": [
+      {
+        "name": "M.K.",
+        "avatar": "/images/demo/avatars/review-01.webp",
+        "car": "VW Golf VII",
+        "rating": 5,
+        "date": "12 wrz 2026",
+        "text": "Podali cenę przed rozpoczęciem. Ta sama kwota na fakturze."
+      },
+      {
+        "name": "T.W.",
+        "avatar": "/images/demo/avatars/review-02.webp",
+        "car": "Skoda Octavia III",
+        "rating": 5,
+        "date": "2 paź 2026",
+        "text": "Diagnostyka w godzinę i wynik na kartce. Bez owijania w bawełnę."
+      },
+      {
+        "name": "A.D.",
+        "avatar": "/images/demo/avatars/review-03.webp",
+        "car": "Opel Corsa D",
+        "rating": 5,
+        "date": "18 wrz 2026",
+        "text": "Klimatyzacja uzupełniona, szczelność sprawdzona. Wrócę na przegląd."
+      },
+      {
+        "name": "P.S.",
+        "avatar": "/images/demo/avatars/review-04.webp",
+        "car": "Nissan Qashqai",
+        "rating": 4,
+        "date": "5 sie 2026",
+        "text": "Rozrząd zrobiony w jeden dzień i stare części oddane. Na część czekałem dłużej, niż chciałem."
+      },
+      {
+        "name": "J.L.",
+        "avatar": "/images/demo/avatars/review-05.webp",
+        "car": "Toyota Yaris",
+        "rating": 5,
+        "date": "26 lip 2026",
+        "text": "Mechanik wyjaśnił, co wymienił i dlaczego. Rzadkość."
+      },
+      {
+        "name": "K.B.",
+        "avatar": "/images/demo/avatars/review-06.webp",
+        "car": "Dacia Sandero",
+        "rating": 5,
+        "date": "9 paź 2026",
+        "text": "Akumulator i opony zrobione, kiedy czekałem. Cena na kartce była ceną, którą zapłaciłem."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Przyjedź albo zadzwoń",
+    "intro": "Zarezerwuj termin przez formularz albo zadzwoń. Podaj markę, model i to, co dzieje się z autem.",
+    "hoursTitle": "Godziny otwarcia",
+    "hours": [
+      { "days": "Poniedziałek do piątku", "time": "8:00 do 18:00" },
+      { "days": "Sobota", "time": "9:00 do 14:00" }
+    ],
+    "addressTitle": "Adres",
+    "phoneLabel": "Telefon",
+    "mapLabel": "Mapa warsztatu",
+    "formTitle": "Zarezerwuj termin"
+  }
+}

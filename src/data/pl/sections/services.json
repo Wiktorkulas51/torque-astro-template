@@ -1,0 +1,46 @@
+{
+  "title": "Wszystko, czego potrzebuje auto, z jednego warsztatu.",
+  "description": "Wybierz jedną usługę albo kilka. Każda zaczyna się od objawów, a kończy na cenie, którą zatwierdzasz.",
+  "link": {
+    "label": "Wszystkie usługi i ceny",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Diagnostyka komputerowa",
+      "description": "Kody błędów, dane z czujników i wynik na piśmie, od 120 zł.",
+      "href": "/services/diagnostics/",
+      "image": {
+        "alt": "Mechanik podłącza tablet diagnostyczny do auta",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Tablet diagnostyczny podłączony do auta."
+      }
+    },
+    {
+      "title": "Hamulce i mechanika",
+      "description": "Klocki, tarcze, rozrząd i zawieszenie, wycenione przed pracą.",
+      "href": "/services/brakes-and-mechanics/",
+      "image": {
+        "alt": "Tarcza i klocek hamulcowy na stole warsztatowym",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Części hamulcowe na stole."
+      }
+    },
+    {
+      "title": "Serwis i klimatyzacja",
+      "description": "Olej i filtry, klimatyzacja, opony i akumulator w jednej wizycie.",
+      "href": "/services/servicing-and-air-con/",
+      "image": {
+        "alt": "Manometry klimatyzacji podłączone do auta",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Manometry podłączone do auta."
+      }
+    },
+    {
+      "title": "Wszystkie usługi i ceny",
+      "description": "Pełna lista z czasem i ceną od, w jednym miejscu.",
+      "href": "/services/",
+      "image": {
+        "alt": "Cennik na tablicy w warsztacie",
+        "placeholder": "Miejsce na zdjęcie, 4:3. Cennik na tablicy."
+      }
+    }
+  ]
+}

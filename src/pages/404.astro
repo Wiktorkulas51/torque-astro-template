@@ -1,0 +1,29 @@
+---
+// Strona 404 w języku domyślnym: ogromne obrysowe 404 jak wordmark w stopce i dwie drogi dalej.
+import Layout from '@layouts/Layout.astro';
+import TorqueIcon from '@components/torque/TorqueIcon.astro';
+import { defaultLocale } from '@/i18n/config';
+import { localizeHref } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+const t = useTranslations(defaultLocale);
+---
+
+<Layout title={`404 | ${t('torque.notFoundTitle')}`} noindex>
+  <section class="tq-band tq-band--dark tq-404 grid min-h-[min(70svh,44rem)] items-center">
+    <div class="tq-wrap tq-404__grid grid items-center gap-8 min-[64rem]:grid-cols-[auto_minmax(0,1fr)] min-[64rem]:gap-20">
+      <span class="tq-404__code font-[family-name:var(--tq-display)] font-semibold text-[length:clamp(8rem,5rem+14vw,18rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_var(--tq-red)]" aria-hidden="true">404</span>
+      <div class="tq-404__text grid justify-items-start gap-6">
+        <h1 class="tq-h2">{t('torque.notFoundTitle')}</h1>
+        <p class="tq-lead">{t('torque.notFoundText')}</p>
+        <div class="tq-hero__actions">
+          <a class="tq-btn" href={`${localizeHref('/', defaultLocale)}#repair-order`}>
+            {t('torque.notFoundOrder')}
+            <span class="tq-btn__icon"><TorqueIcon name="arrow-right" size={18} /></span>
+          </a>
+          <a class="tq-btn tq-btn--ghost" href={localizeHref('/', defaultLocale)}>{t('torque.notFoundHome')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

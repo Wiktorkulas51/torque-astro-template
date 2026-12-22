@@ -1,0 +1,26 @@
+---
+import Layout from '@layouts/Layout.astro';
+import HomeHero from '@components/torque/HomeHero.astro';
+import PriceList from '@components/torque/PriceList.astro';
+import RepairOrder from '@components/torque/RepairOrder.astro';
+import WorkshopGallery from '@components/torque/WorkshopGallery.astro';
+import RulesBand from '@components/torque/RulesBand.astro';
+import ReviewsWall from '@components/torque/ReviewsWall.astro';
+import FaqList from '@components/torque/FaqList.astro';
+import ContactBlock from '@components/torque/ContactBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { home } = getContent(getLocale(Astro));
+---
+
+<Layout>
+  <HomeHero />
+  <PriceList />
+  <RepairOrder />
+  <WorkshopGallery />
+  <RulesBand />
+  <ReviewsWall />
+  {home.faq && <FaqList title={home.faq.title} items={home.faq.items} />}
+  <ContactBlock />
+</Layout>

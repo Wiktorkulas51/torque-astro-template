@@ -1,0 +1,24 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHeader from '@components/torque/PageHeader.astro';
+import JobCards from '@components/torque/JobCards.astro';
+import ReviewsWall from '@components/torque/ReviewsWall.astro';
+import ContactBlock from '@components/torque/ContactBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { workPage, home } = getContent(getLocale(Astro));
+---
+
+<Layout title={workPage.seo.title} description={workPage.seo.description}>
+  <PageHeader
+    title={workPage.title}
+    pageLabel={workPage.label}
+    lead={workPage.lead}
+    action={workPage.cta}
+    image={workPage.heroImage?.src ? { src: workPage.heroImage.src, alt: workPage.heroImage.alt } : undefined}
+  />
+  <JobCards items={workPage.sections} orderLabel={home.repairOrder.orderLabel} />
+  <ReviewsWall showBrands={false} />
+  <ContactBlock />
+</Layout>

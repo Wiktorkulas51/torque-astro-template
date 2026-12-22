@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Torque Garage | Car mechanics and diagnostics in Łódź",
+  "defaultDescription": "Car mechanics, computer diagnostics, brakes, servicing and tyres in Łódź. You get a written estimate before any repair starts, and we call before extra work.",
+  "defaultOgImage": "/images/og/torque-en.jpg",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "seo": {
+    "title": "Computer diagnostics for cars in Łódź, from 120 PLN",
+    "description": "Fault codes, live data and a written result in about an hour, from 120 PLN. Torque Garage in Łódź confirms the diagnosis price before we start."
+  },
+  "label": "Diagnostics",
+  "heroImage": {
+    "src": "/images/demo/service-diagnostics.webp",
+    "alt": "Mechanic connecting a diagnostic tablet to a car",
+    "note": "From 120 PLN, about 1 hour"
+  },
+  "tagline": "Services, diagnostics",
+  "title": "Know the fault before you pay for a repair.",
+  "lead": "We read the fault codes, check live data and write down what we found. You decide on the repair with the facts in hand.",
+  "sections": [
+    {
+      "heading": "What we check",
+      "body": "Fault codes from every module, live data from the sensors and a test drive when the fault shows only on the road."
+    },
+    {
+      "heading": "What you get",
+      "body": "A written result on paper: the codes, the likely causes and a repair estimate. Nothing is replaced without your approval."
+    },
+    {
+      "heading": "If the fault is not found",
+      "body": "We tell you what we checked and what is left to check. You pay for the diagnosis time we spent, not for guesses."
+    }
+  ],
+  "cta": {
+    "label": "Reserve a diagnosis",
+    "href": "/contact/"
+  },
+  "service": {
+    "includesTitle": "What the diagnosis covers",
+    "time": "1 h",
+    "columns": { "item": "Scope", "time": "Time", "price": "Price" },
+    "items": [
+      { "name": "Fault code reading, all modules", "time": "20 min", "priceFrom": "120 PLN" },
+      { "name": "Live data and sensor check", "time": "20 min", "priceFrom": "included" },
+      { "name": "Test drive to reproduce the fault", "time": "15 min", "priceFrom": "included" },
+      { "name": "Written result with a repair estimate", "time": "5 min", "priceFrom": "included" }
+    ],
+    "gallery": [
+      { "src": "/images/demo/bay-diagnostics.webp", "alt": "Diagnostic bay with a monitor and cables" }
+    ],
+    "faqTitle": "Questions about diagnostics",
+    "faq": [
+      {
+        "question": "Do you charge for diagnostics if I do not fix the car?",
+        "answer": "Yes, the diagnosis is paid for the time we spend. You hear the price before we start, and we never add a repair you did not approve."
+      },
+      {
+        "question": "How long does it take?",
+        "answer": "Most diagnoses take about an hour. Faults that appear only on the road may need a second visit, and we say so before you leave."
+      },
+      {
+        "question": "Can I bring my own codes or printouts?",
+        "answer": "Yes. Bring whatever you have, and we check it against the car rather than trust it blindly."
+      }
+    ]
+  }
+}

@@ -1,0 +1,168 @@
+/* Torque: sekcje podstron (wiersze treści, zakres usługi, pytania, karty napraw, działy usług). */
+
+/* Kontakt tuż pod ciemnym nagłówkiem podstrony: jeden ciemny pas, bez drugiego odstępu. */
+.tq-page-head + .tq-contact {
+  padding-top: 0;
+}
+
+/* ---------- Wiersze treści ---------- */
+
+.tq-band--dark .tq-spec__row {
+  border-bottom-color: var(--tq-line-dark);
+}
+
+.tq-spec__heading {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tq-band--light .tq-spec__body {
+  color: var(--tq-on-light-muted);
+}
+
+/* ---------- Zakres usługi ---------- */
+
+/* Wiersze opisu i tabela zakresu to jedna historia na jasnym tle, bez podwójnego odstępu pasów. */
+.tq-spec + .tq-includes,
+.tq-spec + .tq-gallery {
+  padding-top: 0;
+}
+
+.tq-spec:has(+ .tq-includes),
+.tq-spec:has(+ .tq-gallery) {
+  padding-bottom: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+}
+
+.tq-includes__row {
+  grid-template-areas:
+    'name price'
+    'time price';
+}
+
+.tq-includes__row--head {
+  display: none;
+}
+
+.tq-includes__name {
+  grid-area: name;
+}
+
+.tq-includes__time {
+  grid-area: time;
+}
+
+.tq-includes__price {
+  grid-area: price;
+}
+
+.tq-includes__frame {
+  --tq-frame-color: var(--tq-line-light-strong);
+}
+
+@media (min-width: 48rem) {
+  .tq-includes__row {
+    grid-template-areas: 'name time price';
+  }
+
+  .tq-includes__row--head {
+    display: grid;
+    padding: 0.875rem 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--tq-on-light-muted);
+  }
+
+  .tq-includes__row--head span:nth-child(1) { grid-area: name; padding-left: 2.125rem; }
+  .tq-includes__row--head span:nth-child(2) { grid-area: time; }
+  .tq-includes__row--head span:nth-child(3) { grid-area: price; justify-self: end; }
+
+  .tq-includes__time {
+    padding-left: 0;
+  }
+}
+
+/* ---------- Pytania ---------- */
+
+.tq-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.tq-faq__icon {
+  transition: transform 0.45s var(--tq-ease), background-color 0.3s var(--tq-ease), border-color 0.3s var(--tq-ease);
+}
+
+.tq-faq__item summary:hover .tq-faq__icon {
+  border-color: var(--tq-on-dark);
+}
+
+.tq-faq__item[open] .tq-faq__icon {
+  transform: rotate(45deg);
+  background: var(--tq-red);
+  border-color: var(--tq-red);
+}
+
+/* ---------- Karty napraw ---------- */
+
+/* Zdjęcie przy karcie jak fotografia przypięta do zlecenia: lekko przygaszone, pełne po najechaniu. */
+.tq-job__media img {
+  filter: saturate(0.85);
+  transition: filter 0.5s var(--tq-ease);
+}
+
+.tq-job:hover .tq-job__media img {
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-job__media img {
+    transition: none;
+  }
+}
+
+.tq-job__title {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tq-job__field:last-child {
+  border-bottom: 0;
+}
+
+.tq-job__field.is-cost dd {
+  font-weight: 600;
+  color: var(--tq-red);
+}
+
+/* ---------- Działy usług ---------- */
+
+.tq-group__media {
+  --tq-frame-color: var(--tq-line-light-strong);
+  margin: var(--tq-frame-shift) var(--tq-frame-shift) 0 0;
+}
+
+.tq-group:hover .tq-group__media {
+  --tq-frame-color: var(--tq-red);
+}
+
+.tq-group__title {
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+}
+
+@media (min-width: 64rem) {
+  .tq-group:nth-child(even) .tq-group__media {
+    order: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-faq__icon {
+    transition: none;
+  }
+}
+
+/* Pytania i kontakt mają to samo tło, więc wystarcza jeden odstęp między nimi. */
+.tq-faq + .tq-contact {
+  padding-top: 0;
+}

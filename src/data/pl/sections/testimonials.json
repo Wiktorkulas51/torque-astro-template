@@ -1,0 +1,24 @@
+{
+  "title": "Co mówią kierowcy.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 128 opinii"
+  },
+  "items": [
+    {
+      "quote": "Podali cenę przed rozpoczęciem. Ta sama kwota na fakturze.",
+      "author": "M.K.",
+      "role": "VW Golf VII, hamulce"
+    },
+    {
+      "quote": "Diagnostyka w godzinę i wynik na kartce. Bez owijania w bawełnę.",
+      "author": "T.W.",
+      "role": "Skoda Octavia III, diagnostyka"
+    },
+    {
+      "quote": "Klimatyzacja uzupełniona, szczelność sprawdzona. Wrócę na przegląd.",
+      "author": "A.D.",
+      "role": "Opel Corsa D, klimatyzacja"
+    }
+  ]
+}

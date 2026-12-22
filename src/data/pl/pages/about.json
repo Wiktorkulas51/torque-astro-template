@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "O warsztacie",
+    "description": "Torque Serwis, warsztat samochodowy w Łodzi od 2009 roku. Kto tu pracuje, jak wyceniamy i co obiecujemy."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "src": "/images/demo/team.webp",
+    "alt": "Mechanicy Torque Serwis przy pracy w warsztacie",
+    "note": "W Łodzi od 2009 roku"
+  },
+  "tagline": "O warsztacie",
+  "title": "Naprawiamy auta w Łodzi od 2009 roku.",
+  "lead": "Mechanicy, którzy tłumaczą usterkę, zanim dotkną auta, i cenę, którą słyszysz przed pracą.",
+  "sections": [
+    {
+      "heading": "Kto tu pracuje",
+      "body": "Czterech mechaników i jeden diagnosta. Większość z nas od lat pracuje na tych samych markach, więc wiemy, co sprawdzić najpierw, gdy auto wraca."
+    },
+    {
+      "heading": "Nasza historia",
+      "body": "Otworzyliśmy się w 2009 roku z dwoma podnośnikami i jednym komputerem diagnostycznym. Dziś mamy cztery stanowiska, a diagnozę przed każdą naprawą robi ten sam zespół."
+    },
+    {
+      "heading": "Jak pracujemy",
+      "body": "Każde auto zaczyna się od diagnozy. Dzwonimy, zanim zrobimy coś ponad zlecenie, pokazujemy stare części i dajemy 12 miesięcy gwarancji na robociznę."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj termin",
+    "href": "/contact/"
+  }
+}

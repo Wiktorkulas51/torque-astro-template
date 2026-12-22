@@ -1,0 +1,52 @@
+---
+// Cennik jak tablica w warsztacie: pozycje z numerem, czasem i ceną od, każda prowadzi do strony usługi.
+// Numer jest numerem pozycji cennika, tym samym co na karcie zlecenia poniżej.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import TorqueIcon from './TorqueIcon.astro';
+import { keepShortWords } from '@utils/typography';
+
+const locale = getLocale(Astro);
+const { home } = getContent(locale);
+const t = useTranslations(locale);
+const services = home.services;
+const pad = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="tq-band tq-band--light tq-prices" id="price-list">
+  <div class="tq-wrap">
+    <header class="tq-head">
+      <h2 class="tq-h2">{keepShortWords(services.title)}</h2>
+      <div class="tq-head__aside">
+        <p class="tq-lead tq-muted">{keepShortWords(services.intro)}</p>
+      </div>
+    </header>
+
+    <div class="tq-prices__table" role="list">
+      <div class="tq-prices__row tq-prices__row--head" aria-hidden="true">
+        <span>{t('torque.positionNo')}</span>
+        <span>{services.columns.service}</span>
+        <span>{services.columns.time}</span>
+        <span>{services.columns.price}</span>
+        <span></span>
+      </div>
+      {services.items.map((item, index) => (
+        <a class="tq-prices__row" href={item.href} role="listitem">
+          <span class="tq-prices__no tq-num">{pad(index)}</span>
+          <span class="tq-prices__name">
+            <span class="tq-h3">{item.name}</span>
+            <span class="tq-prices__desc">{item.description}</span>
+          </span>
+          <span class="tq-prices__time">
+            <TorqueIcon name="clock" size={16} />
+            {item.duration}
+          </span>
+          <span class="tq-prices__price tq-num">{item.priceFrom}</span>
+          <span class="tq-round tq-prices__go"><TorqueIcon name="arrow-up-right" size={18} /></span>
+        </a>
+      ))}
+    </div>
+    <p class="tq-prices__note">{services.note}</p>
+  </div>
+</section>

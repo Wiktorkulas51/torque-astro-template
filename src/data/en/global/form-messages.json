@@ -1,0 +1,66 @@
+{
+  "submitLabel": "Send request",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment while the form is submitted.",
+  "successTitle": "Request sent",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. We will call or write back within one working day to confirm your time.",
+  "errorMessage": "Something went wrong. Please call us or try again later.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form, you accept the privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Book a repair slot",
+  "intro": "Choose a service and describe what the car does. We reply within one working day with a time and an estimate.",
+  "endpoint": "",
+  "demoMessage": "Thank you for your request. The form has no recipient connected yet, so nothing was sent.",
+  "validation": {
+    "required": "Fill in this field.",
+    "email": "Enter a valid e-mail address.",
+    "invalid": "Check the value in this field."
+  },
+  "serviceField": {
+    "name": "service",
+    "label": "Service",
+    "placeholder": "Choose a service",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "By sending this form, you consent to the processing of your data to respond to your request and confirm that you have read our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Alex Morgan",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "alex.morgan@gmail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "What is wrong with the car?",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Describe the symptoms, such as a noise when braking.",
+      "rows": 5
+    }
+  ]
+}
